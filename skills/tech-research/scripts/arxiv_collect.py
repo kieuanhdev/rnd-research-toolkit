@@ -3,6 +3,7 @@
 
     arxiv_collect.py '"GUI testing" LLM mobile' [--months 24] [--limit 10] --json
 
+Run one query at a time (arXiv rate-limits; 429/503 are retried with a back-off).
 Each word or "quoted phrase" must appear (they are joined with AND), limited to computer-science
 categories and the last --months, ranked by arXiv relevance. Homonyms cross-listed in cs.* (e.g.
 aeroelastic "flutter") can still appear, so judge relevance before using a paper.
@@ -13,6 +14,7 @@ import datetime
 import json
 import shlex
 import sys
+import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 
@@ -20,6 +22,7 @@ from common import get_text
 
 API = "https://export.arxiv.org/api/query"
 NS = {"a": "http://www.w3.org/2005/Atom"}
+RETRY_WAITS = (5, 20)  # seconds; arXiv asks for at most one request every 3 s
 
 
 def build_query(query, date_from, date_to):
@@ -57,6 +60,17 @@ def parse_feed(xml_text, cutoff_iso):
     return results
 
 
+def fetch_with_retry(url, waits=RETRY_WAITS, sleep=time.sleep):
+    """arXiv answers 429/503 when queried too fast (e.g. several collectors in parallel): back off."""
+    text, err = get_text(url, timeout=40)
+    for wait in waits:
+        if not (err and err.startswith(("HTTP 429", "HTTP 503"))):
+            break
+        sleep(wait)
+        text, err = get_text(url, timeout=40)
+    return text, err
+
+
 def search(query, months, limit):
     today = datetime.date.today()
     start = today - datetime.timedelta(days=months * 30)
@@ -64,8 +78,8 @@ def search(query, months, limit):
     params = urllib.parse.urlencode({
         "search_query": build_query(query, start.strftime("%Y%m%d0000"), today.strftime("%Y%m%d2359")),
         "max_results": limit, "sortBy": "relevance",
-    }, safe=':*[]"')  # arXiv ignores cat:cs.* when "*" is percent-encoded
-    text, err = get_text(f"{API}?{params}", timeout=40)
+    }, safe=":*[]")  # arXiv ignores cat:cs.* when "*" is percent-encoded; a raw '"' gets HTTP 400
+    text, err = fetch_with_retry(f"{API}?{params}")
     if err:
         return {"query": query, "results": [], "error": err}
     try:

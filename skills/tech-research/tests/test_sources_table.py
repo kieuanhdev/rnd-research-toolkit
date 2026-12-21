@@ -97,5 +97,27 @@ class EnglishTest(unittest.TestCase):
         self.assertIn("15 candidates, 0 unreadable", out)
         self.assertIn("1, from 1 channels", out)
 
+
+class MapAnalysisTest(unittest.TestCase):
+    SOURCES = [{"n": 4, "nlm_input": "/w/sources/hn-4.md"}, {"n": 7, "nlm_input": "https://y/7"}]
+    MANIFEST = {"sources": [{"id": "aaa", "input": "/w/sources/hn-4.md"}, {"id": "bbb", "input": "https://y/7"}]}
+    TEXT = ("# Analysis\n\n## Summary\n\nNo cites [1].\n\n"
+            "## Q: one\n\nA [1] and B [2, 3] and C [1-2].\n\nCitations:\n\n"
+            '- [1] /w/sources/hn-4.md: "q1"\n- [2] bbb: "q2"\n- [3] zzz: "q3"\n\n'
+            "## Q: two\n\nD [1].\n\nCitations:\n\n"
+            '- [1] https://y/7: "q4"\n')
+
+    def test_renumbers_per_answer(self):
+        out = sources_table.map_analysis(self.TEXT, self.SOURCES, [self.MANIFEST], lang="en")
+        self.assertIn("No cites [1].", out)  # sections without citations untouched
+        self.assertIn("A [4] and B [7, unverified] and C [4, 7].", out)
+        self.assertIn("D [7].", out)
+        self.assertIn('- [2→7] bbb: "q2"', out)
+        self.assertIn('- [3→?] zzz: "q3"', out)
+
+    def test_vietnamese_unverified(self):
+        out = sources_table.map_analysis(self.TEXT, self.SOURCES, [self.MANIFEST])
+        self.assertIn("[7, chưa xác minh]", out)
+
 if __name__ == "__main__":
     unittest.main()

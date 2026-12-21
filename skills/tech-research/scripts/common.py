@@ -75,6 +75,10 @@ STRINGS = {
     "scan_detail": {"vi": "{s} ứng viên, {f} không đọc được", "en": "{s} candidates, {f} unreadable"},
     # metrics.py
     "no_data": {"vi": "không có dữ liệu", "en": "no data"},
+    # sources_table.py --map-analysis
+    "unverified": {"vi": "chưa xác minh", "en": "unverified"},
+    "mapped_note": {"vi": "Số trích dẫn đã được đổi sang số [n] của báo cáo; dòng Citations ghi [số gốc→n].",
+                    "en": "Citation numbers are renumbered to the report's [n]; Citations lines show [original→n]."},
     "metrics_header": {"vi": "| Công cụ | Sao GitHub | Push gần nhất | Issue + PR mở | Lượt tải 30 ngày | Ngày lấy |",
                        "en": "| Tool | GitHub stars | Last push | Open issues + PRs | Downloads (30 days) | Fetched |"},
     "days_90": {"vi": "90 ngày", "en": "90 days"},

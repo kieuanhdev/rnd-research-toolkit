@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi"><!-- CLAUDE: lang="en" cho báo cáo tiếng Anh -->
 <head>
 <meta charset="utf-8">
 <title><!-- CLAUDE: tên ngắn 2–4 từ --></title>
@@ -25,7 +25,9 @@
   .sub { font-size: 25px; color: var(--muted); margin-top: 12px; max-width: 1500px; line-height: 1.4; }
   .legend { display: flex; gap: 14px; font-size: 20px; color: var(--muted); align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: 640px; }
 
-  .groups { display: grid; grid-template-columns: 1fr 1.45fr 1fr 0.95fr; gap: 26px; }
+  .groups { display: flex; gap: 26px; align-items: stretch; }
+  .groups > .group { flex: 1 1 0; min-width: 0; }
+  .groups > .g-box { flex-grow: 1.45; } .groups > .g-out { flex-grow: 0.95; }
   .group { border-radius: 22px; padding: 22px; }
   .group h2 { font-size: 26px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
   .group .gdesc { font-size: 19px; color: var(--muted); margin-bottom: 18px; line-height: 1.35; min-height: 52px; }
@@ -57,7 +59,7 @@
   .bottom { margin-top: 26px; display: grid; grid-template-columns: 1.7fr 1fr; gap: 26px; }
   .panel { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px; }
   .panel h2 { font-size: 25px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 16px; }
-  .debates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .debates { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 18px; }
   .debate h4 { font-size: 21px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
   .debate p { font-size: 18px; line-height: 1.4; color: #343c4d; }
   .gaps ul { list-style: none; display: grid; gap: 10px; }
@@ -70,9 +72,13 @@
 <!--
   MẪU INFOGRAPHIC cho skill tech-research. Copy sang $WORK/infographic.html, điền nội dung từ báo cáo
   ĐÃ KIỂM CHỨNG, rồi chạy render_infographic.py. Giữ nguyên CSS ở trên.
-  - Tiếng Việt có dấu đầy đủ; tên công cụ, tên riêng giữ nguyên.
-  - .groups có 4 cột (1fr 1.45fr 1fr 0.95fr). Đổi grid-template-columns nếu số nhóm khác;
-    nhóm .g-box xếp thẻ 2 cột, thẻ cuối trải 2 cột.
+  - Ngôn ngữ: đặt thuộc tính lang của thẻ html là "vi" hoặc "en" theo LANG. Các chữ cố định (chú giải,
+    tiêu đề khung, byline, chân trang) có sẵn bản tiếng Anh trong thuộc tính data-en; script cuối file tự đổi
+    khi lang="en". Phần bạn điền thì viết thẳng bằng LANG. Tiếng Việt phải có dấu đầy đủ; tên công cụ,
+    tên riêng giữ nguyên.
+  - Số nhóm tuỳ ý (thường 2–4): xoá nhóm không dùng, các nhóm còn lại tự chia đều chiều ngang.
+    Nhóm .g-box xếp thẻ 2 cột, thẻ cuối trải 2 cột; nhóm chỉ có 1 thẻ thì dùng màu khác .g-box.
+  - .debates tự chia cột theo số .debate (tối đa 4).
   - Nhóm màu: g-flutter (xanh dương), g-box (xanh lá), g-agent (cam), g-out (tím). Đổi tên nhóm theo chủ đề,
     không bắt buộc đúng ý nghĩa cũ. Dùng g-out cho "Ngoài bộ nguồn" (công cụ người dùng hỏi nhưng nguồn không nói).
   - Nhãn: .ok = hỗ trợ / đã xác nhận, .warn = có giới hạn, .no = không hỗ trợ, .unk = chưa xác nhận.
@@ -83,10 +89,10 @@
   <div>
     <h1><!-- CLAUDE: tiêu đề một dòng --> — <span><!-- CLAUDE: phần nhấn mạnh --></span></h1>
     <p class="sub"><!-- CLAUDE: 1–2 câu: thông điệp chính của báo cáo --></p>
-    <p class="byline"><b>Người thực hiện:</b> <!-- CLAUDE: tên model đang chạy, vd Opus 5.5 --> (<!-- CLAUDE: team_name trong research.config.json, mặc định Ban Research -->)<!-- CLAUDE: chỉ khi config có reviewer: " · <b>Người review:</b> <reviewer>"; báo cáo tiếng Anh thì dịch cả nhãn byline và chú giải --></p>
+    <p class="byline"><b data-en="Prepared by:">Người thực hiện:</b> <!-- CLAUDE: tên model đang chạy, vd Opus 5.5 --> (<!-- CLAUDE: team_name trong research.config.json, mặc định Ban Research -->)<!-- CLAUDE: chỉ khi config có reviewer: " · <b data-en="Reviewed by:">Người review:</b> <reviewer>" --></p>
   </div>
   <div class="legend">
-    <span class="b ok">Hỗ trợ</span><span class="b warn">Có giới hạn</span><span class="b no">Không hỗ trợ</span><span class="b unk">Chưa xác nhận</span>
+    <span class="b ok" data-en="Supported">Hỗ trợ</span><span class="b warn" data-en="Limited">Có giới hạn</span><span class="b no" data-en="Not supported">Không hỗ trợ</span><span class="b unk" data-en="Unconfirmed">Chưa xác nhận</span>
   </div>
 </header>
 
@@ -115,27 +121,27 @@
     <div class="cards"><!-- CLAUDE: .card ... --></div>
   </div>
   <div class="group g-out">
-    <h2>Ngoài bộ nguồn</h2>
-    <p class="gdesc">Được hỏi tới nhưng không nguồn nào đề cập; thông tin từ tài liệu chính thức.</p>
+    <h2 data-en="Outside the sources">Ngoài bộ nguồn</h2>
+    <p class="gdesc" data-en="Asked about, but no source covers it; facts from official docs.">Được hỏi tới nhưng không nguồn nào đề cập; thông tin từ tài liệu chính thức.</p>
     <div class="cards"><!-- CLAUDE: .card ..., hoặc xóa cả nhóm nếu không có --></div>
   </div>
 </section>
 
 <div class="reco">
-  <span class="tag">KHUYẾN NGHỊ</span>
+  <span class="tag" data-en="RECOMMENDATION">KHUYẾN NGHỊ</span>
   <p><!-- CLAUDE: khuyến nghị chính, <b>tên công cụ</b> in đậm, kèm mức độ tin cậy và lưu ý về nguồn --></p>
 </div>
 
 <section class="bottom">
   <div class="panel">
-    <h2>Các điểm bất đồng chính</h2>
+    <h2 data-en="Main disagreements">Các điểm bất đồng chính</h2>
     <div class="debates">
       <div class="debate"><h4><!-- CLAUDE: chủ đề tranh luận --></h4><p><!-- CLAUDE: hai phía, ai nói gì --></p></div>
       <!-- CLAUDE: tối đa 4 .debate -->
     </div>
   </div>
   <div class="panel gaps">
-    <h2>Khoảng trống chưa ai bàn kỹ</h2>
+    <h2 data-en="Gaps nobody covers well">Khoảng trống chưa ai bàn kỹ</h2>
     <ul>
       <li><!-- CLAUDE: khoảng trống --></li>
       <!-- CLAUDE: 3–5 mục -->
@@ -144,8 +150,13 @@
 </section>
 
 <footer>
-  <span><!-- CLAUDE: Nguồn: N nguồn (x YouTube, y cộng đồng, z tài liệu…), phân tích qua NotebookLM, số liệu lấy ngày …; tỷ lệ nguồn từ nhà cung cấp --></span>
-  <span>Cập nhật <!-- CLAUDE: dd/mm/yyyy --></span>
+  <span><!-- CLAUDE: viết bằng LANG. Nguồn: N nguồn (x YouTube, y cộng đồng, z tài liệu…), phân tích qua NotebookLM, số liệu lấy ngày …; tỷ lệ nguồn từ nhà cung cấp --></span>
+  <span><span data-en="Updated">Cập nhật</span> <!-- CLAUDE: dd/mm/yyyy (vi) hoặc yyyy-mm-dd (en) --></span>
 </footer>
+<script>
+  // Fixed labels: swap to English when <html lang="en">. Text Claude fills in is written in LANG directly.
+  if (document.documentElement.lang === "en")
+    document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset.en; });
+</script>
 </body>
 </html>

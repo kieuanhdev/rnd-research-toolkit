@@ -21,10 +21,15 @@ every selected video shows its search metadata and whether NotebookLM actually i
 With --manifest, the table lists every video sent but the summary stats count only the ones
 NotebookLM ingested, so they describe the evidence the analysis actually rests on.
 --citation-key prints "source_id -> Channel — Title" lines instead, for naming citations.
+
+--all sources.json --map-analysis analysis.md --manifest ... prints analysis.md with each answer's
+NotebookLM citation numbers (local to that answer) renumbered to the report's [n], so a reader who
+clicks [3] lands on source 3. Citations it cannot resolve become [unverified].
 """
 import argparse
 import collections
 import json
+import re
 import statistics
 import sys
 import urllib.parse
@@ -107,6 +112,46 @@ def citation_key(sources, manifests):
     return out
 
 
+CITE_LINE = re.compile(r'^- \[(\d+)\] (.+?): "', re.M)
+CITE_GROUP = re.compile(r"\[(\d+(?:\s*[-–]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-–]\s*\d+)?)*)\]")
+
+
+def map_analysis(text, sources, manifests, lang="vi"):
+    """Renumber pipeline.py's analysis.md: each "## Q:" answer numbers its citations from 1 and
+    lists them under "Citations:" as `- [k] <source id or input>: "quote"`."""
+    n_by_input = {s.get("nlm_input"): s.get("n") for s in sources if s.get("nlm_input")}
+    n_by_name = dict(n_by_input)
+    for m in manifests:
+        for entry in m.get("sources", []):
+            if entry.get("id") and entry.get("input") in n_by_input:
+                n_by_name[entry["id"]] = n_by_input[entry["input"]]
+    unverified = tr("unverified", lang)
+    out = []
+    for section in re.split(r"(?m)^(?=## )", text):
+        if "\nCitations:" not in section:
+            out.append(section)
+            continue
+        body, cites = section.split("\nCitations:", 1)
+        local = {int(k): n_by_name.get(name.strip()) for k, name in CITE_LINE.findall(cites)}
+
+        def renumber(m):
+            nums, missing = set(), False
+            for tok in m.group(1).split(","):
+                a, _, b = tok.replace("–", "-").partition("-")
+                for k in range(int(a), int(b or a) + 1):
+                    if local.get(k) is None:
+                        missing = True
+                    else:
+                        nums.add(local[k])
+            parts = [str(n) for n in sorted(nums)] + ([unverified] if missing else [])
+            return "[" + ", ".join(parts) + "]"
+
+        body = CITE_GROUP.sub(renumber, body)
+        cites = CITE_LINE.sub(lambda m: f'- [{m.group(1)}→{local.get(int(m.group(1))) or "?"}] {m.group(2)}: "', cites)
+        out.append(body + "\nCitations:" + cites)
+    return "".join(out)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("search_json", nargs="?")
@@ -115,6 +160,8 @@ def main():
                    help="notebooklm-studio manifest.json, for per-source status (repeatable; later wins)")
     p.add_argument("--urls", nargs="*", help="selected video URLs, in report order")
     p.add_argument("--no-nlm", action="store_true", help="--all without the NotebookLM column (quick mode)")
+    p.add_argument("--map-analysis", metavar="ANALYSIS_MD",
+                   help="with --all and --manifest: print analysis.md renumbered to the report's [n]")
     p.add_argument("--citation-key", action="store_true",
                    help="print NotebookLM source_id -> video name mapping and exit")
     add_lang_arg(p)
@@ -124,11 +171,15 @@ def main():
     if args.all:
         with open(args.all, encoding="utf-8") as f:
             sources = json.load(f)
-        if args.citation_key:
-            manifests = []
-            for path in args.manifest:
-                with open(path, encoding="utf-8") as f:
-                    manifests.append(json.load(f))
+        manifests = []
+        for path in args.manifest:
+            with open(path, encoding="utf-8") as f:
+                manifests.append(json.load(f))
+        if args.map_analysis:
+            with open(args.map_analysis, encoding="utf-8") as f:
+                mapped = map_analysis(f.read(), sources, manifests, lang)
+            print(f"> {tr('mapped_note', lang)}\n\n{mapped}")
+        elif args.citation_key:
             print("\n".join(citation_key(sources, manifests)))
         else:
             print(render_all(sources, nlm=not args.no_nlm, lang=lang))

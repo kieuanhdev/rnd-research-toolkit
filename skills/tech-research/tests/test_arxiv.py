@@ -37,5 +37,42 @@ class BuildQueryTest(unittest.TestCase):
         self.assertIn("all:testing", q)
 
 
+
+class FetchRetryTest(unittest.TestCase):
+    def run_with(self, answers):
+        calls, slept = [], []
+        orig = arxiv_collect.get_text
+        arxiv_collect.get_text = lambda url, timeout=40: (calls.append(url), answers[len(calls) - 1])[1]
+        try:
+            out = arxiv_collect.fetch_with_retry("u", waits=(1, 2), sleep=slept.append)
+        finally:
+            arxiv_collect.get_text = orig
+        return out, len(calls), slept
+
+    def test_retries_on_429_then_succeeds(self):
+        out, n, slept = self.run_with([(None, "HTTP 429 Too Many Requests"), ("<feed/>", None)])
+        self.assertEqual((out, n, slept), (("<feed/>", None), 2, [1]))
+
+    def test_no_retry_on_400(self):
+        out, n, slept = self.run_with([(None, "HTTP 400 Bad Request")])
+        self.assertEqual((n, slept), (1, []))
+
+    def test_gives_up_after_waits(self):
+        out, n, slept = self.run_with([(None, "HTTP 503 x")] * 3)
+        self.assertEqual((out[1], n, slept), ("HTTP 503 x", 3, [1, 2]))
+
+
+class QueryEncodingTest(unittest.TestCase):
+    def test_quotes_are_percent_encoded(self):
+        captured = []
+        orig = arxiv_collect.fetch_with_retry
+        arxiv_collect.fetch_with_retry = lambda url: (captured.append(url), (None, "stop"))[1]
+        try:
+            arxiv_collect.search('"flaky tests" web', 24, 3)
+        finally:
+            arxiv_collect.fetch_with_retry = orig
+        self.assertIn("all:%22flaky+tests%22", captured[0])
+        self.assertIn("cat:cs.*", captured[0])
+
 if __name__ == "__main__":
     unittest.main()

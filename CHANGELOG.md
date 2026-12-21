@@ -14,7 +14,17 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 - Slash command descriptions are in English.
 - The infographic byline uses `team_name` and `reviewer` from the config instead of fixed names.
 
+- `sources_table.py --map-analysis` renumbers NotebookLM's per-answer citations to the report's `[n]`
+  (this was a manual step).
+
 ### Fixed
+- arXiv: queries with a "quoted phrase" always failed with HTTP 400 (the quote was not percent-encoded).
+  The collector now also backs off and retries on 429/503.
+- Infographic in English mode: fixed labels switch to English with `<html lang="en">`; any number of
+  groups (2–4) fills the width.
+- Report frontmatter has `vendor` and `press` source counts.
+- SKILL.md: Reddit is best effort (skip and note when blocked); what to do with a NotebookLM source stuck
+  in `preparing`.
 - The infographic template was excluded by `.gitignore`, so installs from GitHub could not render an
   infographic. Only the top-level `assets/` folder (report output) is ignored now.
 

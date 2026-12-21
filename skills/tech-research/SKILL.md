@@ -55,7 +55,8 @@ This file writes the report's fixed words in Vietnamese. When `LANG` is `en`:
 - Fixed sentences: "Compiled from official docs, not run." (Quick start); "Quick version: no NotebookLM,
   <n> sources. Run the full version for an important decision." (quick mode); snapshot first line
   `Source: <kind> — <url>`; Reddit partial note "Reddit was only partly retrievable".
-- Infographic: translate the template's badges, legend and byline.
+- Infographic: set `lang="en"` on the template's `<html>` tag; its fixed labels (legend, panel titles,
+  byline, footer) then switch to English on their own. Write everything you fill in, badges included, in English.
 
 ## 1. Understand the request; ask at most once
 
@@ -102,8 +103,8 @@ Run the scripts in the background in one go, and do the web searches while they 
 |---|---|---|
 | YouTube | `python3 $YTS "<query>" --limit 15 --months 12 --json > $WORK/yt-<q>.json` (one or more queries) | 15+ |
 | Hacker News | `cd $SK && python3 hn_collect.py "<query>" --months 24 --limit 10 --json > $WORK/hn-<q>.json` (short queries: a tool name or 2–3 words; HN matches titles and URLs only) | 10+ |
-| arXiv | `cd $SK && python3 arxiv_collect.py '"<phrase>" <word>' --months 24 --limit 10 --json > $WORK/arxiv.json` | 10 |
-| Reddit | WebSearch `site:reddit.com <topic>` and `site:reddit.com/r/<sub> <tool>` for the relevant subreddits (e.g. r/FlutterDev, r/programming, r/QualityAssurance) | 8+ |
+| arXiv | `cd $SK && python3 arxiv_collect.py '"<phrase>" <word>' --months 24 --limit 10 --json > $WORK/arxiv.json` (one query at a time, never in parallel with another arXiv query: arXiv rate-limits, and the script backs off on 429/503) | 10 |
+| Reddit | best effort: WebSearch `site:reddit.com <topic>` and `site:reddit.com/r/<sub> <tool>` for the relevant subreddits (e.g. r/FlutterDev, r/programming, r/QualityAssurance) | 0–8 |
 | Stack Overflow | `cd $SK && python3 so_collect.py "<query>" --months 24 --limit 10 --json > $WORK/so-<q>.json` (answered questions only; most useful for libraries and frameworks) | 10 |
 | GitHub issues | for each compared tool whose repo you know: `cd $SK && python3 gh_collect.py issues <owner/repo> --months 12 --limit 10 --json > $WORK/gh-<tool>.json` (most-commented issues = real pain points) | 10 per tool |
 | Docs & blogs | WebSearch `<tool> documentation`, `<tool> vs <tool>`, `<topic> 2026 blog`, `<topic> experience migration` | 10+ |
@@ -112,6 +113,10 @@ Run the scripts in the background in one go, and do the web searches while they 
 `{"results": [...], "closest_older": [...], "scanned": <sum>, "failed": <sum of counts>}`, de-duplicated
 by URL. Skip empty files: on a bot check, yt_search prints nothing. Follow youtube-search's guidance
 there (wait, or cookies only with the user's consent).
+Reddit often blocks automated fetching and search may return no reddit.com links. Then skip it: don't
+work around the block (no scraping its JSON endpoints), make up the community share from HN, Stack Overflow
+and GitHub issues, and write "Reddit not retrievable" in the method notes. Rows you do find with only a
+title and snippet are `partial`.
 HN is thin on niche topics; that's a finding, not a failure. Note it. Stack Overflow is thin for new or
 non-library topics (AI tools, workflows); same rule. Without a GitHub token, issue search allows
 10 requests/minute, so cap it at ~5 tools.
@@ -175,8 +180,11 @@ python3 $NLM --title "<Chủ đề> — research <YYYY-MM-DD>" \
 ```
 
 Read `$WORK/load-1/manifest.json`. For Google-side errors (500/502, `UNCONFIRMED_WRITE`), check
-`notebooklm source list -n <id> --json` for silent successes, then re-add. For a source that can't be
-processed, swap in the next spare of the same kind. Do **one** top-up round (`--notebook <id> ...
+`notebooklm source list -n <id> --json` for silent successes, then re-add. A source can also sit in `preparing` after such an error
+without appearing in `manifest.json`; wait a few minutes and list again before re-adding, and if it is still
+stuck, add it again and cite only the copy that reached `ready` (note the stuck copy in the method notes;
+don't delete anything from the notebook). For a source that can't be processed, swap in the next spare of
+the same kind. Do **one** top-up round (`--notebook <id> ...
 --out $WORK/load-2`), then accept any shortfall. Update `nlm_status` in `sources.json`.
 
 ## 6. Cited analysis (NotebookLM)
@@ -204,9 +212,16 @@ from `$WORK/analysis.md`. Spot-check headline numbers and quotes against the cit
 claims whose citations don't resolve as "chưa xác minh". Drop model names or facts NotebookLM adds
 that no snippet contains.
 
-Then write `$WORK/analysis-mapped.md`: a copy of the cleaned `analysis.md` with NotebookLM's citation numbers
-renumbered to the report's `[n]` using the citation key. This is the file the report links to, so a reader who
-clicks `[3]` lands on source 3. Do not link the raw `analysis.md`.
+Then write `$WORK/analysis-mapped.md`, the cleaned `analysis.md` with each answer's NotebookLM citation
+numbers renumbered to the report's `[n]` (pass `--lang en` for an English report):
+
+```bash
+python3 $SK/sources_table.py --all $WORK/sources.json --map-analysis $WORK/analysis.md \
+  --manifest $WORK/load-1/manifest.json [--manifest $WORK/load-2/manifest.json] > $WORK/analysis-mapped.md
+```
+
+This is the file the report links to, so a reader who clicks `[3]` lands on source 3. Do not link the raw
+`analysis.md`. Citations it can't resolve show as `[chưa xác minh]` / `[unverified]`; check them.
 
 ## 7. Fact-check against official docs
 
@@ -250,7 +265,7 @@ topic: "<chủ đề>"
 queries: {youtube: [...], hn: [...], reddit: [...], so: [...], github: [owner/repo, ...], web: [...], arxiv: [...]}
 date: <YYYY-MM-DD>
 notebook_id: <id>
-sources: {total: <n ready>, youtube: <n>, community: <n>, docs: <n>, research: <n>}
+sources: {total: <n ready>, youtube: <n>, community: <n>, docs: <n>, research: <n>, vendor: <n>, press: <n>}   # youtube = videos; the other keys count the remaining sources by label
 deliverables: [infographic, ...]
 language: <LANG>
 author: "<tên model đang chạy, vd Opus 5.5>"
