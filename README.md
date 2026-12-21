@@ -1,104 +1,144 @@
 # rnd-research-toolkit
 
-Plugin Claude Code cho team R&D: nghiên cứu một chủ đề công nghệ từ nhiều nguồn, phân tích có trích dẫn bằng NotebookLM, rồi viết báo cáo tiếng Việt kèm infographic.
+**English** · [Tiếng Việt](README.vi.md)
 
-## Gồm những skill nào
+A [Claude Code](https://claude.com/claude-code) plugin that turns "which tool should we use for X?" into a
+**cited decision report** in 10–20 minutes. It collects sources from YouTube, Hacker News, Reddit,
+Stack Overflow, the tools' own GitHub issues and changelogs, official docs and arXiv; labels every source
+(vendor, community, official docs, research, press); analyzes them with citations in Google NotebookLM;
+fact-checks capability claims against official docs; pulls adoption metrics from GitHub and package
+registries; and writes a Markdown report with an HTML infographic. Reports come out in **English or
+Vietnamese**.
 
-| Skill | Việc làm |
-|---|---|
-| `tech-research` | Quy trình chính: tìm nguồn (YouTube, Hacker News, Reddit, Stack Overflow, GitHub issues/changelog, docs/blog, arXiv), gắn nhãn nguồn, phân tích, kiểm chứng, lấy số liệu GitHub/pub.dev/npm/PyPI/crates.io, viết báo cáo + infographic |
-| `youtube-search` | Tìm video YouTube bằng yt-dlp, lọc theo thời gian, tính tỉ lệ views/subscribers |
-| `notebooklm-studio` | Đưa nguồn vào NotebookLM, hỏi đáp có trích dẫn, tạo podcast, mind map, flashcards, infographic |
+The point is to separate **what vendors say** from **what independent users report** and **what the
+docs actually confirm**, so a team can make a decision it can defend.
 
-## Cài đặt
+## What you get
+
+A report like `Patrol vs Maestro vs Detox.md` with:
+
+- **Decision summary**: 3–5 recommendations, each with a confidence level (High / Medium / Low) based on
+  how many independent sources agree
+- **Analysis** with `[n]` citations that show where vendors, users and docs disagree
+- **Support matrix**: platform support, license, pricing and so on, each value linked to the official docs
+  and a check date, or marked *unconfirmed* (never guessed)
+- **Adoption metrics**: GitHub stars, last push, open issues, 30-day downloads (pub.dev, npm, PyPI,
+  crates.io), straight from the APIs
+- **Quick start** for the recommended tools, a **sources table** with labels, and an **infographic**
+- Optional NotebookLM extras: audio overview, mind map, flashcards
+
+Old reports can be refreshed later with `/research-update`, which only looks at what changed since then.
+
+## Install
 
 ```
 /plugin install rnd-research-toolkit --marketplace kieuanhdev/rnd-research-toolkit
 ```
 
-Claude Code cũ hơn 2.1.275 thì cài bằng hai lệnh:
+On Claude Code older than 2.1.275, use two commands:
 
 ```
 /plugin marketplace add kieuanhdev/rnd-research-toolkit
 /plugin install rnd-research-toolkit
 ```
 
-## Nguồn dữ liệu
+Then check your machine:
 
-**Nguồn để đọc và phân tích** (khoảng 20–30 nguồn mỗi lần, không độn nguồn lạc đề):
+```
+/research-doctor        # what's missing
+/research-doctor fix    # lists install commands, asks, then installs
+```
 
-| Nguồn | Cách lấy | Ghi chú |
+## Requirements
+
+| What | How | Needed for |
 |---|---|---|
-| YouTube | `yt-dlp`, lọc theo thời gian | Có thống kê views/subscribers |
-| Hacker News | API Algolia miễn phí | Chỉ giữ bài có bình luận; chủ đề hẹp thì HN ít, và đó cũng là một kết quả |
-| Reddit | Tìm web `site:reddit.com` | Thường chỉ lấy được một phần, báo cáo sẽ ghi rõ |
-| Stack Overflow | API Stack Exchange miễn phí (300 lượt/ngày) | Chỉ lấy câu hỏi đã có trả lời; hợp với thư viện, framework |
-| GitHub issues | API GitHub, issue nhiều bình luận nhất của chính công cụ | Thấy lỗi thật người dùng gặp; đánh dấu bình luận của maintainer |
-| Changelog | GitHub Releases (hoặc file CHANGELOG) | Biết công cụ còn phát triển không, phiên bản mới thay đổi gì |
-| Tài liệu chính thức và blog kỹ thuật | Tìm web, rồi đọc trang | Gồm cả bài so sánh và kinh nghiệm chuyển đổi |
-| arXiv | API arXiv, nạp cả file PDF | Chỉ khi chủ đề có nghiên cứu học thuật |
+| Python 3.9+ | usually preinstalled | everything |
+| `yt-dlp` | `pipx install yt-dlp` | YouTube sources |
+| `notebooklm-py` | `pipx install notebooklm-py`, then `notebooklm login` | full mode (cited analysis) |
+| Playwright + Chrome/Chromium | `pip install --user playwright` | infographic image |
+| `gh auth login` | optional | raises the GitHub limit from 60 to 5,000 requests/hour |
 
-**Số liệu áp dụng:** GitHub (sao, issue/PR mở), pub.dev, npm, PyPI, crates.io.
+No API keys are needed. `/research-doctor fix` installs `yt-dlp`, `notebooklm-py`, Playwright and Chromium;
+logins are always yours to do.
 
-**Nhãn nguồn:** mỗi nguồn được gắn đúng một nhãn (`Nhà cung cấp`, `Cộng đồng`, `Tài liệu chính thức`, `Nghiên cứu`, `Báo chí / tổng hợp`). Nhờ vậy báo cáo phân biệt được lời quảng cáo với ý kiến người dùng độc lập.
+> **No Google account or NotebookLM?** Use `/research-quick`. It skips NotebookLM and YouTube, reads
+> 8–12 sources directly, and still does the docs fact-check and metrics. It is also the automatic
+> fallback when NotebookLM is unavailable. `notebooklm-py` is a community client, not an official Google API.
 
-**Phân tích:** toàn bộ nguồn được nạp vào một notebook NotebookLM mới để hỏi đáp có trích dẫn. Nếu công cụ bạn hỏi không xuất hiện trong nguồn, báo cáo nói là "thiếu trong bộ nguồn", không kết luận là nó không tồn tại.
+## Usage
 
-## Cài nhanh
+Open Claude Code in the folder where reports should go, and just ask:
 
 ```
-/research-doctor        # kiểm tra máy còn thiếu gì
-/research-doctor fix    # liệt kê lệnh cài, hỏi xác nhận, rồi cài
+research AI-powered test automation tools for a Flutter app on Android and iOS
+compare Patrol, Maestro and Detox for a Flutter app — which one should we pick?
+YouTube only: research Claude Code skills vs MCP servers
 ```
 
-Tự cài được: `yt-dlp`, `notebooklm-py`, Playwright và Chromium. Bạn phải tự đăng nhập: `notebooklm login` (mở trình duyệt, đăng nhập Google) và tuỳ chọn `gh auth login`.
+Tip: say what you need to decide, name the tools you're considering, and state your team's constraints.
 
-## Chuẩn bị thủ công (nếu không dùng `/research-doctor fix`)
+| Command | What it does |
+|---|---|
+| `/research <topic>` | full multi-source run (≈10–20 min) |
+| `/research-quick <topic>` | fast version, no NotebookLM, fewer sources |
+| `/research-update <report.md>` | refresh a report with only what's new since its date |
+| `/research-youtube <topic>` | YouTube only |
+| `/research-doctor [fix]` | check / set up the environment |
 
-| Việc | Cách làm | Bắt buộc |
+The report is saved as `<Topic>.md`, with an `assets/<topic>/` folder holding source snapshots, the full
+cited Q&A and the infographic.
+
+## Sources
+
+About 20–30 sources per run; off-topic sources are never added to fill a quota.
+
+| Source | How | Notes |
 |---|---|---|
-| Python 3 | có sẵn trên hầu hết máy | Có |
-| `yt-dlp` | `pipx install yt-dlp` | Có |
-| `notebooklm-py` | `pipx install notebooklm-py`, rồi `notebooklm login` (mở trình duyệt) | Có |
-| Playwright + Chrome | để xuất infographic thành ảnh | Có, nếu muốn có ảnh |
-| `gh auth login` | tăng giới hạn số liệu GitHub từ 60 lên 5.000 lượt/giờ | Không |
+| YouTube | `yt-dlp`, filtered by date | with views/subscriber stats |
+| Hacker News | free Algolia API | threads with comments only; thin coverage is reported as a finding |
+| Reddit | web search `site:reddit.com` | often only partly retrievable; the report says so |
+| Stack Overflow | free Stack Exchange API (300 requests/day) | answered questions only |
+| GitHub issues | GitHub API, most-discussed issues of each tool | real user pain points; maintainer replies are marked |
+| Changelogs | GitHub Releases or CHANGELOG | is the tool still moving, and what changed |
+| Docs and tech blogs | web search + fetch | includes comparisons and migration stories |
+| arXiv | arXiv API, full PDF | only when the topic has academic research |
 
-Không cần API key hay token nào khác.
+Each source gets exactly one label: **Vendor**, **Community**, **Official docs**, **Research** or
+**Press / roundup**. If a tool you asked about never shows up in the sources, the report says
+"missing from the source set" instead of concluding that it doesn't exist.
 
-## Cách dùng
+## Configuration
 
-Mở Claude Code trong thư mục bạn muốn lưu báo cáo, rồi nói bình thường:
-
-```
-research công cụ kiểm thử tự động bằng AI cho app Flutter chạy cả Android và iOS
-so sánh Patrol, Maestro và Detox cho app Flutter, nên chọn cái nào?
-chỉ YouTube: research Claude Code skills vs MCP servers
-```
-
-Cần câu trả lời nhanh thì dùng `/research-quick`. Bản này cũng là phương án dự phòng khi NotebookLM lỗi.
-
-Mẹo: nói rõ bạn cần quyết định gì, kể tên các công cụ đang cân nhắc, và nêu ràng buộc của team. Một lần chạy mất khoảng 10–20 phút.
-
-Báo cáo lưu ở `<Chủ đề>.md`, kèm thư mục `assets/<chủ-đề>/` (nguồn, phân tích, infographic).
-
-## Kiểm tra môi trường
-
-Chạy `/research-doctor` để biết máy còn thiếu gì và cách sửa.
-
-## Lệnh nhanh
-
-- `/research <chủ đề>`: nghiên cứu đa nguồn
-- `/research-quick <chủ đề>`: bản nhanh, không qua NotebookLM, ít nguồn hơn
-- `/research-update <báo cáo.md>`: cập nhật báo cáo cũ, chỉ tìm những gì mới từ ngày viết
-- `/research-youtube <chủ đề>`: chỉ YouTube
-- `/research-doctor`: kiểm tra môi trường
-
-## Tuỳ chỉnh cho team
-
-Tạo file `research.config.json` trong thư mục làm việc (tuỳ chọn):
+Optional `research.config.json` in the working folder:
 
 ```json
-{ "team_name": "Team R&D ABC", "reviewer": "Tên người review", "output_dir": "reports" }
+{ "team_name": "Platform team", "reviewer": "Reviewer name", "output_dir": "reports", "language": "en" }
 ```
 
-Mẫu báo cáo nằm trong `skills/tech-research/SKILL.md`, mục 9.
+`language` is `vi` (default) or `en`. Writing your request in English also gives an English report.
+
+## How it works
+
+```
+topic + angle → collect in parallel (YouTube · HN · Reddit/web · Stack Overflow · GitHub issues · docs · arXiv)
+  → select + label → NotebookLM (one notebook) → cited analysis → fact-check against official docs
+  → adoption metrics (GitHub + registries) → report + HTML infographic
+```
+
+The skills live in [`skills/`](skills/): `tech-research` (the workflow above), `youtube-search` and
+`notebooklm-studio`, which also work on their own. The collectors are plain Python (standard library only)
+with tests:
+
+```
+cd skills/tech-research && python3 -m unittest discover -s tests -t .
+```
+
+## Contributing
+
+Issues and pull requests are welcome, especially new source collectors, package registries and report
+languages. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)

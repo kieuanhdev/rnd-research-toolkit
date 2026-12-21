@@ -54,5 +54,13 @@ class NormalizeToolTest(unittest.TestCase):
         self.assertEqual(t["pypi"], ["flask-sqlalchemy", "django"])
 
 
+
+class EnglishMetricsTest(unittest.TestCase):
+    def test_english_header_and_no_data(self):
+        md = metrics.render_markdown([row(github={"error": "no repo"}, downloads=[])], lang="en")
+        lines = md.splitlines()
+        self.assertTrue(lines[0].startswith("| Tool | GitHub stars |"))
+        self.assertEqual(lines[2].count("no data"), 4)
+
 if __name__ == "__main__":
     unittest.main()

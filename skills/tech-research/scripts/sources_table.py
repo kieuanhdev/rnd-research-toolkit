@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the sources section of a research report as Markdown (Vietnamese headings).
+"""Render the sources section of a research report as Markdown (Vietnamese or English headings).
 
     python3 sources_table.py --all sources.json
     python3 sources_table.py search.json [--manifest manifest.json ...] [--urls URL ...]
@@ -10,6 +10,8 @@ sources.json: [{"n", "kind", "label", "title", "url", "publisher", "nlm_status",
 nlm_status is ready | partial (loaded, content incomplete) | error | skipped, and nlm_input is the
 exact --youtube/--url/--file value sent to NotebookLM.
 --all --no-nlm drops the NotebookLM column, for quick-mode reports.
+--lang en renders English headings and expects the English labels
+(Vendor / Community / Official docs / Research / Press / roundup).
 --all with --citation-key and --manifest prints "source_id -> [n] Publisher — Title" for every source.
 
 The YouTube mode joins youtube-search's --json output with notebooklm-studio's manifest.json so
@@ -26,6 +28,8 @@ import json
 import statistics
 import sys
 import urllib.parse
+
+from common import LABELS as LABELS_BY_LANG, add_lang_arg, tr
 
 
 def human_number(n):
@@ -53,7 +57,7 @@ def cell(text):
     return str(text).replace("|", "\\|").replace("\n", " ")
 
 
-LABELS = ("Nhà cung cấp", "Cộng đồng", "Tài liệu chính thức", "Nghiên cứu", "Báo chí / tổng hợp")
+LABELS = LABELS_BY_LANG["vi"]
 
 
 LOADED = ("ready", "partial")
@@ -63,16 +67,17 @@ def link_url(url):
     return urllib.parse.quote(url or "", safe=":/?#&=%@+~,;!*'")
 
 
-def render_all(sources, nlm=True):
+def render_all(sources, nlm=True, lang="vi"):
     """nlm=False (quick mode, no NotebookLM) drops the NotebookLM column and load count."""
+    labels_ok = LABELS_BY_LANG.get(lang, LABELS)
     for s in sources:
         s["label"] = (s.get("label") or "").strip()
-    bad = [s for s in sources if s["label"] not in LABELS]
+    bad = [s for s in sources if s["label"] not in labels_ok]
     if bad:
         print(f"invalid label in row {bad[0].get('n')}: {bad[0].get('label')!r}; "
-              f"use one of: {', '.join(LABELS)}", file=sys.stderr)
+              f"use one of: {', '.join(labels_ok)}", file=sys.stderr)
         sys.exit(2)
-    lines = ["| # | Loại | Nhãn | Nguồn | Đơn vị / tác giả |" + (" NotebookLM |" if nlm else ""),
+    lines = [tr("all_header", lang) + (" NotebookLM |" if nlm else ""),
              "|---|---|---|---|---|" + ("---|" if nlm else "")]
     for s in sources:
         lines.append(f"| {s.get('n', '?')} | {s.get('kind', 'N/A')} | {s['label']} "
@@ -82,10 +87,10 @@ def render_all(sources, nlm=True):
     labels = collections.Counter(s["label"] for s in sources)
     ready = sum(1 for s in sources if s.get("nlm_status") in LOADED)
     lines += ["",
-              f"- **Theo loại:** " + ", ".join(f"{k}: {v}" for k, v in kinds.most_common()),
-              f"- **Theo nhãn:** " + ", ".join(f"{k}: {v}" for k, v in labels.most_common())]
+              f"- **{tr('by_kind', lang)}:** " + ", ".join(f"{k}: {v}" for k, v in kinds.most_common()),
+              f"- **{tr('by_label', lang)}:** " + ", ".join(f"{k}: {v}" for k, v in labels.most_common())]
     if nlm:
-        lines.append(f"- **NotebookLM nạp thành công:** {ready}/{len(sources)}")
+        lines.append(f"- **{tr('nlm_loaded', lang)}:** {ready}/{len(sources)}")
     return "\n".join(lines)
 
 
@@ -112,7 +117,9 @@ def main():
     p.add_argument("--no-nlm", action="store_true", help="--all without the NotebookLM column (quick mode)")
     p.add_argument("--citation-key", action="store_true",
                    help="print NotebookLM source_id -> video name mapping and exit")
+    add_lang_arg(p)
     args = p.parse_args()
+    lang = args.lang
 
     if args.all:
         with open(args.all, encoding="utf-8") as f:
@@ -124,7 +131,7 @@ def main():
                     manifests.append(json.load(f))
             print("\n".join(citation_key(sources, manifests)))
         else:
-            print(render_all(sources, nlm=not args.no_nlm))
+            print(render_all(sources, nlm=not args.no_nlm, lang=lang))
         return
     if not args.search_json:
         p.error("give search.json or --all sources.json")
@@ -154,7 +161,7 @@ def main():
         return
 
     has_status = bool(status)
-    head = "| # | Video | Kênh | Người đăng ký | Lượt xem | Xem/Đăng ký | Thời lượng | Ngày đăng |"
+    head = tr("yt_header", lang)
     rule = "|---|---|---|---|---|---|---|---|"
     if has_status:
         head += " NotebookLM |"
@@ -166,26 +173,26 @@ def main():
                f"| {ratio(v.get('views_to_subscribers'))} | {human_duration(v.get('duration_seconds'))} "
                f"| {v.get('upload_date', 'N/A')} |")
         if has_status:
-            row += f" {status.get(v['url'], 'chưa gửi')} |"
+            row += f" {status.get(v['url'], tr('not_sent', lang))} |"
         lines.append(row)
 
     used = [v for v in videos if status.get(v["url"]) == "ready"] if has_status else videos
     views = [v["views"] for v in used if v.get("views") is not None]
     ratios = [v["views_to_subscribers"] for v in used if v.get("views_to_subscribers") is not None]
-    label = "Video được phân tích" if has_status else "Video"
-    lines += ["", f"- **{label}:** {len(used)}, từ {len({v['channel'] for v in used})} kênh"]
+    label = tr("videos_analyzed" if has_status else "videos", lang)
+    lines += ["", f"- **{label}:** " + tr("from_channels", lang, n=len(used), c=len({v['channel'] for v in used}))]
     if views:
-        lines.append(f"- **Tổng lượt xem:** {human_number(sum(views))} (trung vị {human_number(statistics.median(views))})")
+        lines.append(f"- **{tr('total_views', lang)}:** {human_number(sum(views))} ({tr('median', lang)} {human_number(statistics.median(views))})")
     if ratios:
         top = max((v for v in used if v.get("views_to_subscribers") is not None),
                   key=lambda v: v["views_to_subscribers"])
-        lines.append(f"- **Trung vị xem/đăng ký:** {ratio(statistics.median(ratios))}; "
-                     f"nổi bật nhất: {cell(top['title'])} ({cell(top['channel'])}, {ratio(top['views_to_subscribers'])})")
+        lines.append(f"- **{tr('median_ratio', lang)}:** {ratio(statistics.median(ratios))}; "
+                     f"{tr('standout', lang)}: {cell(top['title'])} ({cell(top['channel'])}, {ratio(top['views_to_subscribers'])})")
     if has_status:
-        lines.append(f"- **NotebookLM nạp thành công:** {len(used)}/{len(videos)} video đã gửi")
+        lines.append(f"- **{tr('nlm_loaded', lang)}:** {len(used)}/{len(videos)} {tr('videos_sent', lang)}")
     failed = search.get("failed", 0)
     failed = len(failed) if isinstance(failed, list) else failed
-    lines.append(f"- **Quét tìm kiếm:** {search.get('scanned', 'N/A')} ứng viên, {failed} không đọc được")
+    lines.append(f"- **{tr('scan', lang)}:** " + tr("scan_detail", lang, s=search.get('scanned', 'N/A'), f=failed))
     print("\n".join(lines))
 
 

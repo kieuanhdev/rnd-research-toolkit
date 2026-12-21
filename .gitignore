@@ -1,5 +1,5 @@
 .env
 .obsidian/
-assets/
+/assets/
 __pycache__/
 *.pyc

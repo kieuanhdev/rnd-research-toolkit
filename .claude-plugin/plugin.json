@@ -1,8 +1,12 @@
 {
   "name": "rnd-research-toolkit",
-  "version": "0.3.0",
-  "description": "Nghiên cứu công nghệ đa nguồn (YouTube, HN, Reddit, Stack Overflow, GitHub issues, docs, arXiv) phân tích bằng NotebookLM, xuất báo cáo tiếng Việt và infographic.",
+  "version": "0.4.0",
+  "description": "Multi-source tech research (YouTube, HN, Reddit, Stack Overflow, GitHub issues, docs, arXiv) with cited NotebookLM analysis, docs fact-checks and adoption metrics, written up as a decision report (English or Vietnamese) with an infographic.",
   "author": {
     "name": "Ban Research"
-  }
+  },
+  "homepage": "https://github.com/kieuanhdev/rnd-research-toolkit",
+  "repository": "https://github.com/kieuanhdev/rnd-research-toolkit",
+  "license": "MIT",
+  "keywords": ["research", "tech-research", "notebooklm", "decision-report", "hacker-news", "stack-overflow", "youtube"]
 }

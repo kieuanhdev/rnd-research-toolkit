@@ -1,0 +1,15 @@
+name: Feature request
+description: A new source, registry, language or workflow idea
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What decision or research task is this for?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed change
+      description: e.g. "collect GitHub Discussions", "Maven Central downloads", "Japanese reports"

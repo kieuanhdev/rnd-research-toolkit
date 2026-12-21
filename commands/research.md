@@ -1,7 +1,7 @@
 ---
-description: Nghiên cứu đa nguồn một chủ đề công nghệ, ra báo cáo tiếng Việt và infographic
-argument-hint: <chủ đề hoặc câu hỏi cần quyết định>
+description: Multi-source research on a tech topic → decision report (vi/en) + infographic
+argument-hint: <topic or the decision you need to make>
 ---
-Dùng skill `rnd-research-toolkit:tech-research` để nghiên cứu: $ARGUMENTS
+Use the `rnd-research-toolkit:tech-research` skill to research: $ARGUMENTS
 
-Nếu chưa rõ người dùng cần quyết định gì, hỏi một câu ngắn trước khi chạy.
+If it is unclear what the user needs to decide, ask one short question before running.

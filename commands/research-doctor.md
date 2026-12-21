@@ -1,7 +1,7 @@
 ---
-description: Kiểm tra (và tuỳ chọn cài) môi trường cho bộ công cụ research
+description: Check (and optionally set up) the environment for the research toolkit
 argument-hint: [fix]
 ---
-Chạy `python3 ${CLAUDE_PLUGIN_ROOT}/skills/tech-research/scripts/doctor.py` và tóm tắt bằng tiếng Việt mục nào còn thiếu.
+Run `python3 ${CLAUDE_PLUGIN_ROOT}/skills/tech-research/scripts/doctor.py` and summarize, in the user's language, which items are missing.
 
-Nếu $ARGUMENTS là `fix`, hoặc người dùng muốn cài phần thiếu: chạy doctor.py **không kèm `--yes`** để lấy danh sách lệnh, nêu danh sách cho người dùng, và chỉ khi họ đồng ý rõ ràng mới chạy lại với `--fix --yes`. Đăng nhập (`notebooklm login`, `gh auth login`) luôn do người dùng tự làm.
+If $ARGUMENTS is `fix`, or the user wants the missing parts installed: run doctor.py **without `--yes`** to get the list of commands, show that list to the user, and only after they clearly agree run it again with `--fix --yes`. Logins (`notebooklm login`, `gh auth login`) are always done by the user.

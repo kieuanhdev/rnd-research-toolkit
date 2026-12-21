@@ -1,6 +1,6 @@
 ---
 name: tech-research
-description: Multi-source research on a technology or programming topic. Collects recent sources from YouTube, Hacker News, Reddit (via web search), Stack Overflow, the tools' own GitHub issues and changelogs, official docs and tech blogs, and arXiv; pulls adoption metrics from GitHub and package registries (pub.dev, npm, PyPI, crates.io); loads the sources into a new Google NotebookLM notebook for cited analysis aimed at the user's question; fact-checks key capability claims against official docs; and writes a Vietnamese decision report with source labels, confidence levels, a metrics table, a "Thử nhanh" quick-start section and an HTML infographic, saved in the current working directory and shown in chat. Use it whenever the user wants to research, compare, evaluate or get a briefing on tools, frameworks, libraries or technical approaches ("research X", "tìm hiểu X", "so sánh A và B", "nên dùng gì cho X"), even if they don't name the sources. If they say "chỉ YouTube" (YouTube only), run the YouTube-only path described inside.
+description: Multi-source research on a technology or programming topic. Collects recent sources from YouTube, Hacker News, Reddit (via web search), Stack Overflow, the tools' own GitHub issues and changelogs, official docs and tech blogs, and arXiv; pulls adoption metrics from GitHub and package registries (pub.dev, npm, PyPI, crates.io); loads the sources into a new Google NotebookLM notebook for cited analysis aimed at the user's question; fact-checks key capability claims against official docs; and writes a decision report (Vietnamese by default, English on request or via config) with source labels, confidence levels, a metrics table, a quick-start section and an HTML infographic, saved in the current working directory and shown in chat. Use it whenever the user wants to research, compare, evaluate or get a briefing on tools, frameworks, libraries or technical approaches ("research X", "compare A vs B", "tìm hiểu X", "so sánh A và B", "nên dùng gì cho X"), even if they don't name the sources. If they say "chỉ YouTube" (YouTube only), run the YouTube-only path described inside.
 compatibility: Needs the youtube-search skill (yt-dlp) and the notebooklm-studio skill (notebooklm-py CLI, logged in), both in this plugin's skills/ folder. Python 3 stdlib for the collectors; Playwright + Chrome/Chromium (auto-detected, or CHROME_PATH) for the infographic; WebSearch/WebFetch for docs, blogs and Reddit.
 ---
 
@@ -9,7 +9,7 @@ compatibility: Needs the youtube-search skill (yt-dlp) and the notebooklm-studio
 ```
 topic + angle → collect in parallel (YouTube · HN · Reddit/web · Stack Overflow · GitHub issues · docs & blogs · arXiv)
   → select + label → NotebookLM (one notebook) → cited analysis → fact-check against official docs
-  → adoption metrics (GitHub + registries) → Vietnamese report + HTML infographic → file + chat
+  → adoption metrics (GitHub + registries) → report (vi or en) + HTML infographic → file + chat
 ```
 
 The point of using several source types is to separate **what vendors say** from **what independent
@@ -26,16 +26,36 @@ Paths:
 - `TEMPLATE=${CLAUDE_PLUGIN_ROOT}/skills/tech-research/assets/infographic_template.html`
 - `CONFIG` = `research.config.json` in the current working directory, if it exists. Optional keys:
   `team_name` (default "Ban Research", used in the byline), `reviewer` (omit the review part of the byline
-  and the `reviewer` key when absent), `output_dir` (default: the current directory).
+  and the `reviewer` key when absent), `output_dir` (default: the current directory),
+  `language` (`vi` or `en`, default `vi`; see **Output language**).
 - `OUT` = `output_dir` from CONFIG, else the current working directory, unless the user names another place.
   `WORK=$OUT/assets/<kebab-topic>` (no date in the folder name); snapshots go in `$WORK/sources/`.
 
 Run the collector scripts as `cd $SK && python3 <script>` (they import `common.py` from that folder).
 
-**Output language: Vietnamese.** The report, chat messages, `--ask` questions and deliverables
-(`--language vi`) are in Vietnamese. Keep the original for search queries (English), titles, channel
-and tool names, code, commands and direct quotes (add a Vietnamese gloss after a quote).
-Frontmatter keys stay English. The user can override this per request.
+**Output language (`LANG`).** `vi` (Vietnamese) by default. It is `en` when CONFIG has
+`"language": "en"`, when the user writes the request in English, or when they ask for English;
+an explicit request beats CONFIG. The report, chat messages, `--ask` questions and deliverables
+(`--language $LANG`) are in `LANG`. Keep the original for search queries (English), titles, channel
+and tool names, code, commands and direct quotes (when `LANG` is `vi`, add a Vietnamese gloss after an
+English quote). Frontmatter keys stay English; set `language: <LANG>`.
+
+This file writes the report's fixed words in Vietnamese. When `LANG` is `en`:
+
+- Pass `--lang en` to `sources_table.py` and `metrics.py` (they render English tables and expect the
+  English labels).
+- Source labels: `Vendor` · `Community` · `Official docs` · `Research` · `Press / roundup`
+  (same meaning, in that order, as the Vietnamese labels in step 4).
+- Confidence: `High` · `Medium` · `Low` for Cao · Trung bình · Thấp. Fact status: `confirmed` /
+  `unconfirmed` for đã xác nhận / chưa xác nhận, `unverified` for chưa xác minh, `no data` for
+  không có dữ liệu.
+- Report headings: Decision summary · Analysis · Support matrix · Adoption metrics · Quick start ·
+  Conclusions & recommendations · Sources · Deliverables · Method & notes; and, in update mode,
+  `Update <date>`. Byline: `**Prepared by:**`; research question: `**Research question:**`.
+- Fixed sentences: "Compiled from official docs, not run." (Quick start); "Quick version: no NotebookLM,
+  <n> sources. Run the full version for an important decision." (quick mode); snapshot first line
+  `Source: <kind> — <url>`; Reddit partial note "Reddit was only partly retrievable".
+- Infographic: translate the template's badges, legend and byline.
 
 ## 1. Understand the request; ask at most once
 
@@ -106,7 +126,8 @@ Priority: relevance to the angle → substance (skip Shorts and clips under 2 mi
 SEO spam) → **independence** (when two sources are equally relevant, prefer the one without a commercial
 stake) → variety (≤ 2–3 per channel, author or organization).
 
-Give each source exactly one label (exact strings; the table script rejects others):
+Give each source exactly one label (exact strings; the table script rejects others; English
+equivalents are under **Output language**):
 
 - `Nhà cung cấp`: made or sells the tool, or the content is sponsored by someone with a stake.
 - `Cộng đồng`: users discussing it (HN, Reddit, Stack Overflow, GitHub issues, independent personal blogs).
@@ -161,11 +182,11 @@ processed, swap in the next spare of the same kind. Do **one** top-up round (`--
 ## 6. Cited analysis (NotebookLM)
 
 ```bash
-python3 $NLM --notebook <id> --summary --ask "<q1>" ... --ask "<q6>" --language vi \
+python3 $NLM --notebook <id> --summary --ask "<q1>" ... --ask "<q6>" --language $LANG \
   [--deliverables flashcards,mindmap,audio ...] --out $WORK
 ```
 
-Write 4–6 **Vietnamese** questions as one conversation: the landscape (each tool: what it is, how it
+Write 4–6 questions **in `LANG`** as one conversation: the landscape (each tool: what it is, how it
 works, platforms), then the user's actual decision, then what drives opinions and who has a stake,
 then disagreements and evidence. **One question must ask where the source types contradict each other**
 (community vs vendor vs docs vs research). End with outliers and gaps, naming the tools the user asked
@@ -231,7 +252,7 @@ date: <YYYY-MM-DD>
 notebook_id: <id>
 sources: {total: <n ready>, youtube: <n>, community: <n>, docs: <n>, research: <n>}
 deliverables: [infographic, ...]
-language: vi
+language: <LANG>
 author: "<tên model đang chạy, vd Opus 5.5>"
 tags: [research, tech]
 ---
@@ -292,11 +313,11 @@ cd $SK && python3 render_infographic.py $WORK/infographic.html $WORK/infographic
 ```
 
 Look at the PNG (Read it) and fix any overflow or wrong text before finishing. NotebookLM's own
-infographic is made only if the user asked for it (`--deliverables infographic --language vi`).
+infographic is made only if the user asked for it (`--deliverables infographic --language $LANG`).
 
 Print the full report in chat (minus the frontmatter), then its file path and the notebook ID. If a
 source type or deliverable failed, say so plainly. Deliverables can be resumed with
-`pipeline.py --notebook <id> --deliverables <kind> --language vi --out $WORK`.
+`pipeline.py --notebook <id> --deliverables <kind> --language $LANG --out $WORK`.
 
 ## Quick mode (no NotebookLM, faster than a full run)
 
@@ -342,7 +363,7 @@ not to redo it.
    them to `sources.json`. Snapshot as in step 5.
 4. If `notebook_id` exists and `notebooklm auth check` passes, add the new sources to that notebook
    (`pipeline.py --notebook <id> ... --out $WORK/update-<today>/load-1`; analysis then uses only the
-   new sources by default) and ask 2–3 Vietnamese questions: what is new, what contradicts the old
+   new sources by default) and ask 2–3 questions in `LANG`: what is new, what contradicts the old
    conclusions, which tools appeared or faded. Otherwise read the snapshots as in Quick mode, step 4.
 5. Redo step 7 for every row of the Bảng hỗ trợ and step 8 for every tool. Compare with the old values.
 6. Edit the report in place:

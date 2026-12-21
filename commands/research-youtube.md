@@ -1,5 +1,5 @@
 ---
-description: Nghiên cứu chỉ từ YouTube (nhanh hơn bản đa nguồn)
-argument-hint: <chủ đề>
+description: Research from YouTube only (faster than the multi-source run)
+argument-hint: <topic>
 ---
-Dùng skill `rnd-research-toolkit:tech-research` theo nhánh "chỉ YouTube" để nghiên cứu: $ARGUMENTS
+Use the `rnd-research-toolkit:tech-research` skill, following its YouTube-only path, to research: $ARGUMENTS

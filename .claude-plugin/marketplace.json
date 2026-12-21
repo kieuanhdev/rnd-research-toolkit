@@ -1,6 +1,6 @@
 {
   "name": "rnd-research-toolkit",
-  "description": "Bộ công cụ nghiên cứu công nghệ cho team R&D.",
+  "description": "Tech research toolkit for engineering teams: cited, multi-source decision reports.",
   "owner": {
     "name": "Ban Research"
   },
@@ -8,7 +8,7 @@
     {
       "name": "rnd-research-toolkit",
       "source": "./",
-      "description": "Bộ skill nghiên cứu công nghệ đa nguồn cho team R&D: tech-research, youtube-search, notebooklm-studio."
+      "description": "Multi-source tech research skills for engineering teams: tech-research, youtube-search, notebooklm-studio."
     }
   ]
 }

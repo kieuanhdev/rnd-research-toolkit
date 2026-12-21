@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title><!-- CLAUDE: tên ngắn 2–4 từ --></title>
+<style>
+  :root {
+    --bg: #f7f5f0; --ink: #1d2433; --muted: #5b6475; --line: #dcd6ca;
+    --flutter: #1f6feb; --flutter-bg: #e8f0fd;
+    --box: #0f8a72; --box-bg: #e3f4ef;
+    --agent: #c2410c; --agent-bg: #fdeee4;
+    --out: #6b5ca5; --out-bg: #eeebf7;
+    --ok: #15803d; --ok-bg: #dcf3e3;
+    --warn: #a16207; --warn-bg: #fdf2cf;
+    --no: #b91c1c; --no-bg: #fbe1e1;
+    --unk: #57606e; --unk-bg: #e7e9ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 2400px; background: var(--bg); color: var(--ink);
+         font-family: "Noto Sans", sans-serif; padding: 56px 64px 44px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 36px; }
+  h1 { font-size: 58px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
+  h1 span { color: var(--flutter); }
+  .byline { font-size: 20px; color: var(--muted); margin-top: 10px; }
+  .sub { font-size: 25px; color: var(--muted); margin-top: 12px; max-width: 1500px; line-height: 1.4; }
+  .legend { display: flex; gap: 14px; font-size: 20px; color: var(--muted); align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: 640px; }
+
+  .groups { display: grid; grid-template-columns: 1fr 1.45fr 1fr 0.95fr; gap: 26px; }
+  .group { border-radius: 22px; padding: 22px; }
+  .group h2 { font-size: 26px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
+  .group .gdesc { font-size: 19px; color: var(--muted); margin-bottom: 18px; line-height: 1.35; min-height: 52px; }
+  .g-flutter { background: var(--flutter-bg); } .g-flutter h2 { color: var(--flutter); }
+  .g-box { background: var(--box-bg); } .g-box h2 { color: var(--box); }
+  .g-agent { background: var(--agent-bg); } .g-agent h2 { color: var(--agent); }
+  .g-out { background: var(--out-bg); } .g-out h2 { color: var(--out); }
+  .cards { display: grid; gap: 16px; }
+  .g-box .cards { grid-template-columns: 1fr 1fr; }
+  .g-box .cards .card:last-child { grid-column: span 2; }
+  .card { background: #fff; border-radius: 16px; padding: 18px 20px; border: 1px solid var(--line); }
+  .card h3 { font-size: 27px; font-weight: 800; margin-bottom: 10px; }
+  .card p { font-size: 20px; line-height: 1.4; color: #343c4d; }
+  .card .note { margin-top: 10px; font-size: 18px; color: var(--muted); font-style: italic; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .b { font-size: 17px; font-weight: 700; padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
+  .ok { color: var(--ok); background: var(--ok-bg); }
+  .warn { color: var(--warn); background: var(--warn-bg); }
+  .no { color: var(--no); background: var(--no-bg); }
+  .unk { color: var(--unk); background: var(--unk-bg); }
+  .fl { color: var(--flutter); background: #fff; border: 2px solid var(--flutter); padding: 2px 9px; }
+
+  .reco { margin-top: 26px; background: var(--ink); color: #fff; border-radius: 20px;
+          padding: 22px 30px; display: flex; gap: 28px; align-items: center; }
+  .reco .tag { font-size: 20px; font-weight: 800; background: var(--flutter); padding: 8px 16px; border-radius: 10px; white-space: nowrap; }
+  .reco p { font-size: 24px; line-height: 1.4; }
+  .reco b { color: #9cc2ff; }
+
+  .bottom { margin-top: 26px; display: grid; grid-template-columns: 1.7fr 1fr; gap: 26px; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px; }
+  .panel h2 { font-size: 25px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 16px; }
+  .debates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .debate h4 { font-size: 21px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+  .debate p { font-size: 18px; line-height: 1.4; color: #343c4d; }
+  .gaps ul { list-style: none; display: grid; gap: 10px; }
+  .gaps li { font-size: 20px; line-height: 1.35; padding-left: 26px; position: relative; }
+  .gaps li::before { content: ""; position: absolute; left: 0; top: 10px; width: 12px; height: 12px; border-radius: 3px; background: var(--agent); }
+  footer { margin-top: 22px; display: flex; justify-content: space-between; font-size: 17px; color: var(--muted); }
+</style>
+</head>
+<body>
+<!--
+  MẪU INFOGRAPHIC cho skill tech-research. Copy sang $WORK/infographic.html, điền nội dung từ báo cáo
+  ĐÃ KIỂM CHỨNG, rồi chạy render_infographic.py. Giữ nguyên CSS ở trên.
+  - Tiếng Việt có dấu đầy đủ; tên công cụ, tên riêng giữ nguyên.
+  - .groups có 4 cột (1fr 1.45fr 1fr 0.95fr). Đổi grid-template-columns nếu số nhóm khác;
+    nhóm .g-box xếp thẻ 2 cột, thẻ cuối trải 2 cột.
+  - Nhóm màu: g-flutter (xanh dương), g-box (xanh lá), g-agent (cam), g-out (tím). Đổi tên nhóm theo chủ đề,
+    không bắt buộc đúng ý nghĩa cũ. Dùng g-out cho "Ngoài bộ nguồn" (công cụ người dùng hỏi nhưng nguồn không nói).
+  - Nhãn: .ok = hỗ trợ / đã xác nhận, .warn = có giới hạn, .no = không hỗ trợ, .unk = chưa xác nhận.
+    Chỉ ghi điều đã xác nhận trong Bảng hỗ trợ của báo cáo; không chắc thì dùng .unk.
+  - Mỗi đoạn mô tả trong thẻ tối đa ~2 câu ngắn.
+-->
+<header>
+  <div>
+    <h1><!-- CLAUDE: tiêu đề một dòng --> — <span><!-- CLAUDE: phần nhấn mạnh --></span></h1>
+    <p class="sub"><!-- CLAUDE: 1–2 câu: thông điệp chính của báo cáo --></p>
+    <p class="byline"><b>Người thực hiện:</b> <!-- CLAUDE: tên model đang chạy, vd Opus 5.5 --> (<!-- CLAUDE: team_name trong research.config.json, mặc định Ban Research -->)<!-- CLAUDE: chỉ khi config có reviewer: " · <b>Người review:</b> <reviewer>"; báo cáo tiếng Anh thì dịch cả nhãn byline và chú giải --></p>
+  </div>
+  <div class="legend">
+    <span class="b ok">Hỗ trợ</span><span class="b warn">Có giới hạn</span><span class="b no">Không hỗ trợ</span><span class="b unk">Chưa xác nhận</span>
+  </div>
+</header>
+
+<section class="groups">
+  <div class="group g-flutter">
+    <h2><!-- CLAUDE: 1 · Tên nhóm --></h2>
+    <p class="gdesc"><!-- CLAUDE: mô tả nhóm 1 câu --></p>
+    <div class="cards">
+      <div class="card">
+        <h3><!-- CLAUDE: tên công cụ --></h3>
+        <div class="badges"><span class="b ok">Android</span><span class="b warn">iOS · chỉ simulator</span><span class="b fl">Điểm nhấn ★</span></div>
+        <p><!-- CLAUDE: công cụ là gì, AI tích hợp thế nào --></p>
+        <p class="note"><!-- CLAUDE: lưu ý ngắn (tùy chọn) --></p>
+      </div>
+      <!-- CLAUDE: lặp .card cho từng công cụ trong nhóm -->
+    </div>
+  </div>
+  <div class="group g-box">
+    <h2><!-- CLAUDE: 2 · Tên nhóm --></h2>
+    <p class="gdesc"></p>
+    <div class="cards"><!-- CLAUDE: .card ... --></div>
+  </div>
+  <div class="group g-agent">
+    <h2><!-- CLAUDE: 3 · Tên nhóm --></h2>
+    <p class="gdesc"></p>
+    <div class="cards"><!-- CLAUDE: .card ... --></div>
+  </div>
+  <div class="group g-out">
+    <h2>Ngoài bộ nguồn</h2>
+    <p class="gdesc">Được hỏi tới nhưng không nguồn nào đề cập; thông tin từ tài liệu chính thức.</p>
+    <div class="cards"><!-- CLAUDE: .card ..., hoặc xóa cả nhóm nếu không có --></div>
+  </div>
+</section>
+
+<div class="reco">
+  <span class="tag">KHUYẾN NGHỊ</span>
+  <p><!-- CLAUDE: khuyến nghị chính, <b>tên công cụ</b> in đậm, kèm mức độ tin cậy và lưu ý về nguồn --></p>
+</div>
+
+<section class="bottom">
+  <div class="panel">
+    <h2>Các điểm bất đồng chính</h2>
+    <div class="debates">
+      <div class="debate"><h4><!-- CLAUDE: chủ đề tranh luận --></h4><p><!-- CLAUDE: hai phía, ai nói gì --></p></div>
+      <!-- CLAUDE: tối đa 4 .debate -->
+    </div>
+  </div>
+  <div class="panel gaps">
+    <h2>Khoảng trống chưa ai bàn kỹ</h2>
+    <ul>
+      <li><!-- CLAUDE: khoảng trống --></li>
+      <!-- CLAUDE: 3–5 mục -->
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span><!-- CLAUDE: Nguồn: N nguồn (x YouTube, y cộng đồng, z tài liệu…), phân tích qua NotebookLM, số liệu lấy ngày …; tỷ lệ nguồn từ nhà cung cấp --></span>
+  <span>Cập nhật <!-- CLAUDE: dd/mm/yyyy --></span>
+</footer>
+</body>
+</html>

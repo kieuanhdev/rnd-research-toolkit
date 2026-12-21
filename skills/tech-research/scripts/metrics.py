@@ -2,7 +2,7 @@
 """Fetch adoption metrics (GitHub + package registries) for the tools a report compares.
 
     metrics.py tools.json --json > metrics.json      # fetch
-    metrics.py --markdown metrics.json > metrics.md  # render the Vietnamese table
+    metrics.py --markdown metrics.json > metrics.md  # render the table (--lang en for English)
 
 tools.json: [{"name": "Patrol", "github": "leancodepl/patrol", "pubdev": ["patrol"],
               "npm": [], "pypi": [], "crates": []}]   (every key but "name" is optional)
@@ -21,11 +21,11 @@ import subprocess
 import sys
 import urllib.parse
 
-from common import get_json, today
+from common import add_lang_arg, get_json, today, tr
 from sources_table import human_number
 
-NO_DATA = "không có dữ liệu"
-HEADER = "| Công cụ | Sao GitHub | Push gần nhất | Issue + PR mở | Lượt tải 30 ngày | Ngày lấy |"
+NO_DATA = tr("no_data")
+HEADER = tr("metrics_header")
 
 # registry key in tools.json -> (display name, URL template, path to the count in the JSON)
 REGISTRIES = {
@@ -103,25 +103,26 @@ def fetch_all(tools):
     return rows
 
 
-def render_markdown(rows):
-    lines = [HEADER, "|---|---|---|---|---|---|"]
+def render_markdown(rows, lang="vi"):
+    no_data = tr("no_data", lang)
+    lines = [tr("metrics_header", lang), "|---|---|---|---|---|---|"]
     for r in rows:
         gh = r.get("github") or {}
         if "error" in gh:
-            missing = NO_DATA + (" (rate limit)" if "rate limit" in gh["error"].lower() else "")
+            missing = no_data + (" (rate limit)" if "rate limit" in gh["error"].lower() else "")
             stars = pushed = issues = missing
         else:
             stars = human_number(gh.get("stars"))
-            pushed = (gh.get("pushed_at") or NO_DATA)[:10]
-            issues = NO_DATA if gh.get("open_issues") is None else str(gh["open_issues"])
+            pushed = (gh.get("pushed_at") or no_data)[:10]
+            issues = no_data if gh.get("open_issues") is None else str(gh["open_issues"])
         parts = []
         for d in r.get("downloads", []):
             if "error" in d:
-                parts.append(f"{d['package']} ({d['registry']}): {NO_DATA}")
+                parts.append(f"{d['package']} ({d['registry']}): {no_data}")
             else:
-                suffix = " (90 ngày)" if d["registry"] == "crates.io" else ""
+                suffix = f" ({tr('days_90', lang)})" if d["registry"] == "crates.io" else ""
                 parts.append(f"{d['package']} ({d['registry']}): {human_number(d['downloads_30d'])}{suffix}")
-        downloads = "; ".join(parts) or NO_DATA
+        downloads = "; ".join(parts) or no_data
         lines.append(f"| {r['name']} | {stars} | {pushed} | {issues} | {downloads} | {r['fetched_at']} |")
     return "\n".join(lines)
 
@@ -131,10 +132,11 @@ def main():
     p.add_argument("tools_json", nargs="?")
     p.add_argument("--json", action="store_true", help="fetch and print metrics JSON")
     p.add_argument("--markdown", metavar="METRICS_JSON", help="render a metrics.json as Markdown")
+    add_lang_arg(p)
     args = p.parse_args()
     if args.markdown:
         with open(args.markdown, encoding="utf-8") as f:
-            print(render_markdown(json.load(f)))
+            print(render_markdown(json.load(f), lang=args.lang))
         return 0
     if not args.tools_json:
         p.error("give tools.json or --markdown metrics.json")

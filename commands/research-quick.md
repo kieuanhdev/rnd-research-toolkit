@@ -1,5 +1,5 @@
 ---
-description: Nghiên cứu nhanh (không qua NotebookLM) cho câu hỏi kiểu "A hay B"
-argument-hint: <chủ đề hoặc câu hỏi>
+description: Quick research (no NotebookLM) for "A or B?" questions
+argument-hint: <topic or question>
 ---
-Dùng skill `rnd-research-toolkit:tech-research` theo phần "Quick mode" để nghiên cứu: $ARGUMENTS
+Use the `rnd-research-toolkit:tech-research` skill, following its "Quick mode" section, to research: $ARGUMENTS

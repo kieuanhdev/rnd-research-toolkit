@@ -71,5 +71,31 @@ class YoutubeModeTest(unittest.TestCase):
         self.assertIn("15 ứng viên, 0 không đọc được", out)
 
 
+
+class EnglishTest(unittest.TestCase):
+    def test_render_all_english(self):
+        md = sources_table.render_all([src(1, "hn", "Community")], lang="en")
+        self.assertTrue(md.startswith("| # | Kind | Label | Source | Publisher / author | NotebookLM |"))
+        self.assertIn("**By label:** Community: 1", md)
+        self.assertIn("**Loaded into NotebookLM:** 1/1", md)
+
+    def test_render_all_english_rejects_vietnamese_label(self):
+        with self.assertRaises(SystemExit):
+            sources_table.render_all([src(1, "web", "Cộng đồng")], lang="en")
+
+    def test_youtube_mode_english_via_env(self):
+        search = {"results": [{"title": "V", "url": "https://y/1", "channel": "C", "subscribers": 1000,
+                               "views": 500, "views_to_subscribers": 0.5, "duration_seconds": 600,
+                               "upload_date": "2026-01-01"}],
+                  "scanned": 15, "failed": []}
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(search, f)
+        env = dict(os.environ, RESEARCH_LANG="en")
+        out = subprocess.run([sys.executable, SCRIPT, f.name], capture_output=True, text=True, env=env).stdout
+        os.unlink(f.name)
+        self.assertTrue(out.startswith("| # | Video | Channel | Subscribers |"))
+        self.assertIn("15 candidates, 0 unreadable", out)
+        self.assertIn("1, from 1 channels", out)
+
 if __name__ == "__main__":
     unittest.main()

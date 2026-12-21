@@ -1,0 +1,31 @@
+name: Bug report
+description: Something went wrong during a research run
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command or request you ran, what you expected, and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of /research-doctor
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version and Claude Code version
+      placeholder: "0.4.0 / 2.1.x"
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [full (/research), quick (/research-quick), update (/research-update), YouTube only]
+  - type: textarea
+    id: files
+    attributes:
+      label: Relevant files
+      description: Snippets from assets/<topic>/ (manifest.json, sources.json, error output). Remove anything private.
