@@ -6,7 +6,7 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ### Added
 - English reports: set `"language": "en"` in `research.config.json`, or write the request in English.
-  `sources_table.py` and `metrics.py` take `--lang en` (or `RESEARCH_LANG=en`).
+  `sources_table.py`, `metrics.py` and `doctor.py` take `--lang en` (or `RESEARCH_LANG=en`).
 - English README (the Vietnamese one moved to `README.vi.md`), CONTRIBUTING guide, issue templates.
 
 ### Changed

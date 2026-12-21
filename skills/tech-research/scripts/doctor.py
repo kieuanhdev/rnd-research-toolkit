@@ -17,6 +17,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import add_lang_arg, tr  # noqa: E402
 from render_infographic import find_chrome  # noqa: E402
 
 
@@ -48,53 +49,61 @@ def install_plan():
     return plan
 
 
-def apply_fix(assume_yes):
+def apply_fix(assume_yes, lang="vi"):
     plan = install_plan()
     if not plan:
-        print("Không có gì để cài tự động.")
+        print(tr("nothing_to_install", lang))
         return
-    print("Sẽ chạy các lệnh sau:")
+    print(tr("will_run", lang))
     for c in plan:
         print("  " + " ".join(c))
     if not assume_yes:
-        if not sys.stdin.isatty() or input("Tiếp tục? [y/N] ").strip().lower() != "y":
-            print("Đã huỷ. Chạy lại với --yes nếu bạn đồng ý cài.")
+        if not sys.stdin.isatty() or input(tr("continue_prompt", lang)).strip().lower() != "y":
+            print(tr("cancelled", lang))
             return
     for c in plan:
         print("\n$ " + " ".join(c))
         if subprocess.run(c).returncode != 0:
-            print("Lệnh trên lỗi, bỏ qua và chạy tiếp.")
-    print("\nĐăng nhập (cần bạn tự làm): `notebooklm login`, và tuỳ chọn `gh auth login`.\n")
+            print(tr("command_failed", lang))
+    print("\n" + tr("login_yourself", lang) + "\n")
+
+
+def render(rows, lang="vi"):
+    lines = []
+    failed_required = False
+    for label, ok, required, fix in rows:
+        mark = "OK  " if ok else (tr("missing", lang) if required else tr("optional", lang))
+        lines.append(f"[{mark}] {label}" + ("" if ok else f"  ->  {fix}"))
+        failed_required |= (not ok and required)
+    lines.append("\n" + tr("not_ready" if failed_required else "ready", lang))
+    return "\n".join(lines), failed_required
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--fix", action="store_true")
     ap.add_argument("--yes", action="store_true")
+    add_lang_arg(ap)
     args = ap.parse_args()
+    lang = args.lang
     if args.fix:
-        apply_fix(args.yes)
+        apply_fix(args.yes, lang)
     rows = []  # (label, ok, required, fix)
-    rows.append(("Python >= 3.9", sys.version_info >= (3, 9), True, "Cài Python 3.9 trở lên"))
+    rows.append(("Python >= 3.9", sys.version_info >= (3, 9), True, tr("python_fix", lang)))
     rows.append(("yt-dlp", bool(shutil.which("yt-dlp")), True, "pipx install yt-dlp"))
     has_nlm = bool(shutil.which("notebooklm"))
     rows.append(("notebooklm-py", has_nlm, True, "pipx install notebooklm-py"))
     if has_nlm:
         ok, _ = run(["notebooklm", "auth", "check", "--test"])
-        rows.append(("NotebookLM đã đăng nhập", ok, True, "notebooklm login"))
+        rows.append((tr("nlm_logged_in", lang), ok, True, "notebooklm login"))
     has_pw = importlib.util.find_spec("playwright") is not None
-    rows.append(("Playwright (xuất ảnh infographic)", has_pw, False, "pip install --user playwright"))
-    rows.append(("Chrome/Chromium (xuất ảnh infographic)", bool(find_chrome()), False,
-                 "Cài Chrome, hoặc đặt CHROME_PATH, hoặc: playwright install chromium"))
+    rows.append((tr("playwright", lang), has_pw, False, "pip install --user playwright"))
+    rows.append((tr("chrome", lang), bool(find_chrome()), False, tr("chrome_fix", lang)))
     gh = bool(shutil.which("gh")) and run(["gh", "auth", "status"])[0]
-    rows.append(("gh đã đăng nhập (tăng giới hạn số liệu GitHub)", gh, False, "gh auth login"))
+    rows.append((tr("gh_logged_in", lang), gh, False, "gh auth login"))
 
-    failed_required = False
-    for label, ok, required, fix in rows:
-        mark = "OK  " if ok else ("THIẾU" if required else "tuỳ chọn")
-        print(f"[{mark}] {label}" + ("" if ok else f"  ->  {fix}"))
-        failed_required |= (not ok and required)
-    print("\nSẵn sàng." if not failed_required else "\nCòn thiếu mục bắt buộc, hãy sửa rồi chạy lại.")
+    text, failed_required = render(rows, lang)
+    print(text)
     return 1 if failed_required else 0
 
 
