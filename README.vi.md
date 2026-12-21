@@ -4,6 +4,10 @@
 
 Plugin Claude Code cho team R&D: nghiên cứu một chủ đề công nghệ từ nhiều nguồn, phân tích có trích dẫn bằng NotebookLM, rồi viết báo cáo tiếng Việt kèm infographic.
 
+[![Infographic mẫu: Playwright vs Cypress vs Selenium](examples/assets/playwright-vs-cypress-vs-selenium/infographic.png)](examples/Playwright%20vs%20Cypress%20vs%20Selenium.md)
+
+**Báo cáo mẫu** (tiếng Anh): [Playwright vs Cypress vs Selenium](examples/Playwright%20vs%20Cypress%20vs%20Selenium.md), một lần chạy đầy đủ thật với 32 nguồn.
+
 ## Gồm những skill nào
 
 | Skill | Việc làm |

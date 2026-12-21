@@ -1,0 +1,3 @@
+[{"name":"Playwright","github":"microsoft/playwright","pubdev":[],"npm":["@playwright/test","playwright"],"pypi":["playwright"],"crates":[]},
+ {"name":"Cypress","github":"cypress-io/cypress","pubdev":[],"npm":["cypress"],"pypi":[],"crates":[]},
+ {"name":"Selenium","github":"SeleniumHQ/selenium","pubdev":[],"npm":["selenium-webdriver"],"pypi":["selenium"],"crates":[]}]

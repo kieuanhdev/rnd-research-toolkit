@@ -8,6 +8,7 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 - English reports: set `"language": "en"` in `research.config.json`, or write the request in English.
   `sources_table.py` and `metrics.py` take `--lang en` (or `RESEARCH_LANG=en`).
 - English README (the Vietnamese one moved to `README.vi.md`), CONTRIBUTING guide, issue templates.
+- Example report in `examples/`: Playwright vs Cypress vs Selenium (full English run, 32 sources).
 
 ### Changed
 - Slash command descriptions are in English.

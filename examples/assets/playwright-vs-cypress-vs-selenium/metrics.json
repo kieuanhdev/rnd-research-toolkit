@@ -1,0 +1,65 @@
+[
+ {
+  "name": "Playwright",
+  "fetched_at": "2026-12-21",
+  "github": {
+   "stars": 103010,
+   "pushed_at": "2026-12-21T00:59:28Z",
+   "open_issues": 35
+  },
+  "downloads": [
+   {
+    "registry": "npm",
+    "package": "@playwright/test",
+    "downloads_30d": 590712858
+   },
+   {
+    "registry": "npm",
+    "package": "playwright",
+    "downloads_30d": 803461029
+   },
+   {
+    "registry": "PyPI",
+    "package": "playwright",
+    "downloads_30d": 149009877
+   }
+  ]
+ },
+ {
+  "name": "Cypress",
+  "fetched_at": "2026-12-21",
+  "github": {
+   "stars": 51083,
+   "pushed_at": "2026-12-21T04:35:20Z",
+   "open_issues": 815
+  },
+  "downloads": [
+   {
+    "registry": "npm",
+    "package": "cypress",
+    "downloads_30d": 32127151
+   }
+  ]
+ },
+ {
+  "name": "Selenium",
+  "fetched_at": "2026-12-21",
+  "github": {
+   "stars": 34673,
+   "pushed_at": "2026-12-21T04:01:50Z",
+   "open_issues": 191
+  },
+  "downloads": [
+   {
+    "registry": "npm",
+    "package": "selenium-webdriver",
+    "downloads_30d": 9235159
+   },
+   {
+    "registry": "PyPI",
+    "package": "selenium",
+    "downloads_30d": 26175484
+   }
+  ]
+ }
+]

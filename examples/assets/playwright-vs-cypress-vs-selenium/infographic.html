@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Playwright vs Cypress vs Selenium</title>
+<style>
+  :root {
+    --bg: #f7f5f0; --ink: #1d2433; --muted: #5b6475; --line: #dcd6ca;
+    --flutter: #1f6feb; --flutter-bg: #e8f0fd;
+    --box: #0f8a72; --box-bg: #e3f4ef;
+    --agent: #c2410c; --agent-bg: #fdeee4;
+    --out: #6b5ca5; --out-bg: #eeebf7;
+    --ok: #15803d; --ok-bg: #dcf3e3;
+    --warn: #a16207; --warn-bg: #fdf2cf;
+    --no: #b91c1c; --no-bg: #fbe1e1;
+    --unk: #57606e; --unk-bg: #e7e9ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 2400px; background: var(--bg); color: var(--ink);
+         font-family: "Noto Sans", sans-serif; padding: 56px 64px 44px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 36px; }
+  h1 { font-size: 58px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
+  h1 span { color: var(--flutter); }
+  .byline { font-size: 20px; color: var(--muted); margin-top: 10px; }
+  .sub { font-size: 25px; color: var(--muted); margin-top: 12px; max-width: 1500px; line-height: 1.4; }
+  .legend { display: flex; gap: 14px; font-size: 20px; color: var(--muted); align-items: center; flex-wrap: wrap; justify-content: flex-end; max-width: 640px; }
+
+  .groups { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 26px; }
+  .group { border-radius: 22px; padding: 22px; }
+  .group h2 { font-size: 26px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
+  .group .gdesc { font-size: 19px; color: var(--muted); margin-bottom: 18px; line-height: 1.35; min-height: 52px; }
+  .g-flutter { background: var(--flutter-bg); } .g-flutter h2 { color: var(--flutter); }
+  .g-box { background: var(--box-bg); } .g-box h2 { color: var(--box); }
+  .g-agent { background: var(--agent-bg); } .g-agent h2 { color: var(--agent); }
+  .g-out { background: var(--out-bg); } .g-out h2 { color: var(--out); }
+  .cards { display: grid; gap: 16px; }
+  .g-box .cards { grid-template-columns: 1fr 1fr; }
+  .g-box .cards .card:last-child { grid-column: span 2; }
+  .card { background: #fff; border-radius: 16px; padding: 18px 20px; border: 1px solid var(--line); }
+  .card h3 { font-size: 27px; font-weight: 800; margin-bottom: 10px; }
+  .card p { font-size: 20px; line-height: 1.4; color: #343c4d; }
+  .card .note { margin-top: 10px; font-size: 18px; color: var(--muted); font-style: italic; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .b { font-size: 17px; font-weight: 700; padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
+  .ok { color: var(--ok); background: var(--ok-bg); }
+  .warn { color: var(--warn); background: var(--warn-bg); }
+  .no { color: var(--no); background: var(--no-bg); }
+  .unk { color: var(--unk); background: var(--unk-bg); }
+  .fl { color: var(--flutter); background: #fff; border: 2px solid var(--flutter); padding: 2px 9px; }
+
+  .reco { margin-top: 26px; background: var(--ink); color: #fff; border-radius: 20px;
+          padding: 22px 30px; display: flex; gap: 28px; align-items: center; }
+  .reco .tag { font-size: 20px; font-weight: 800; background: var(--flutter); padding: 8px 16px; border-radius: 10px; white-space: nowrap; }
+  .reco p { font-size: 24px; line-height: 1.4; }
+  .reco b { color: #9cc2ff; }
+
+  .bottom { margin-top: 26px; display: grid; grid-template-columns: 1.7fr 1fr; gap: 26px; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px; }
+  .panel h2 { font-size: 25px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 16px; }
+  .debates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .debate h4 { font-size: 21px; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }
+  .debate p { font-size: 18px; line-height: 1.4; color: #343c4d; }
+  .gaps ul { list-style: none; display: grid; gap: 10px; }
+  .gaps li { font-size: 20px; line-height: 1.35; padding-left: 26px; position: relative; }
+  .gaps li::before { content: ""; position: absolute; left: 0; top: 10px; width: 12px; height: 12px; border-radius: 3px; background: var(--agent); }
+  footer { margin-top: 22px; display: flex; justify-content: space-between; font-size: 17px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Playwright vs Cypress vs Selenium — <span>what to pick for a new E2E suite in 2027</span></h1>
+    <p class="sub">Default to Playwright: three engines, four languages and free sharding in one open-source tool. Choose Cypress for a JS-only front-end team, and Selenium when you must drive branded Safari or need Ruby or Kotlin.</p>
+    <p class="byline"><b>Prepared by:</b> Opus 5.5 (rnd-research-toolkit example)</p>
+  </div>
+  <div class="legend">
+    <span class="b ok">Supported</span><span class="b warn">Limited</span><span class="b no">Not supported</span><span class="b unk">Unconfirmed</span>
+  </div>
+</header>
+
+<section class="groups">
+  <div class="group g-flutter">
+    <h2>1 · Default pick</h2>
+    <p class="gdesc">Best fit for the five criteria for most teams; capabilities confirmed in official docs.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Playwright</h3>
+        <div class="badges"><span class="b ok">Chromium · Chrome · Edge</span><span class="b ok">Firefox (own build)</span><span class="b ok">WebKit</span><span class="b no">Branded Safari</span><span class="b ok">JS/TS · Python · Java · .NET</span><span class="b ok">Free sharding</span><span class="b ok">Multi-tab</span><span class="b fl">Recommended ★</span></div>
+        <p>Drives patched browser builds out of process. Auto-waits for actionable elements; Trace Viewer records DOM, network and console for CI failures. Apache-2.0.</p>
+        <p class="note">Risks: monthly releases with OS/Node drops (Ubuntu 20.04, Node 20); new distros lag (Ubuntu 26.04 request).</p>
+      </div>
+    </div>
+  </div>
+  <div class="group g-box" style="display:block">
+    <h2>2 · JS-only front-end teams</h2>
+    <p class="gdesc">Strong developer experience; limits on browsers, tabs and free parallelism.</p>
+    <div class="cards" style="grid-template-columns:1fr">
+      <div class="card" style="grid-column:auto">
+        <h3>Cypress</h3>
+        <div class="badges"><span class="b ok">Chrome family · Edge</span><span class="b ok">Firefox</span><span class="b warn">WebKit experimental</span><span class="b no">Branded Safari</span><span class="b warn">JavaScript/TS only</span><span class="b warn">Parallel needs Cloud</span><span class="b warn">Multi-tab via plugin</span></div>
+        <p>Runs inside the browser; interactive runner, time-travel debugging, component tests for React, Angular and Vue. MIT app; Cloud free up to 500 results/month.</p>
+        <p class="note">Electron default browser is deprecated: pin a real browser in CI.</p>
+      </div>
+    </div>
+  </div>
+  <div class="group g-agent">
+    <h2>3 · Safari &amp; breadth</h2>
+    <p class="gdesc">W3C standard, widest browsers and languages; you run the grid.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Selenium</h3>
+        <div class="badges"><span class="b ok">Chrome · Edge</span><span class="b ok">Firefox</span><span class="b ok">Branded Safari (macOS)</span><span class="b ok">Java · Python · C# · Ruby · JS · Kotlin</span><span class="b warn">Parallel via self-hosted Grid</span><span class="b ok">Multi-tab</span><span class="b unk">BiDi maturity</span></div>
+        <p>Moving from WebDriver Classic to WebDriver BiDi with backward compatibility; Selenium Manager fetches drivers. Apache-2.0.</p>
+        <p class="note">Open Grid 4.49 bug: idle sessions never expire. Selenium IDE is effectively unmaintained.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="reco">
+  <span class="tag">RECOMMENDATION</span>
+  <p>Start the suite on <b>Playwright</b> (High confidence on capabilities). Add a small <b>Selenium</b> smoke suite on macOS only if real Safari is a requirement. Choose <b>Cypress</b> only for a JS-only front-end team. Speed and cost numbers are single-source (Low): benchmark on your own app.</p>
+</div>
+
+<section class="bottom">
+  <div class="panel">
+    <h2>Main disagreements</h2>
+    <div class="debates">
+      <div class="debate"><h4>Is Selenium obsolete?</h4><p>YouTube creators rank it slowest and ask if it is "dead"; the Selenium project calls such posts clickbait, and the docs confirm BiDi, network interception and Safari.</p></div>
+      <div class="debate"><h4>"Playwright covers Safari"</h4><p>Some videos claim it; Playwright's own docs say branded Safari is not supported, only its WebKit build.</p></div>
+      <div class="debate"><h4>Does auto-wait end flakiness?</h4><p>Educators cite "80% less flaky" (one benchmark); research finds environment, logic and runner causes too, and many flaky tests get refactored or deleted.</p></div>
+      <div class="debate"><h4>How much faster and cheaper?</h4><p>BigBinary reports a 2 h 27 min suite cut to 16 min, but sells a Playwright dashboard; other numbers come from single videos or a 2022 blog.</p></div>
+    </div>
+  </div>
+  <div class="panel gaps">
+    <h2>Gaps nobody covers well</h2>
+    <ul>
+      <li>Measured differences between Playwright's WebKit and real Safari</li>
+      <li>WebDriver BiDi feature parity across browsers and Selenium bindings</li>
+      <li>Dollar cost at scale: CI minutes vs Cypress Cloud vs grid subscriptions</li>
+      <li>2027 roadmaps for any of the three tools</li>
+      <li>Reddit threads: blocked, only titles and snippets</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span>Sources: 32 (10 YouTube, 11 community threads &amp; blogs, 6 official docs, 2 research, 2 vendor blogs, 1 press roundup), analysed in NotebookLM; capability facts checked in official docs and metrics fetched 2026-12-21. Vendor-labelled: 3 of 32 (incl. 1 video).</span>
+  <span>Updated 21/12/2026</span>
+</footer>
+</body>
+</html>

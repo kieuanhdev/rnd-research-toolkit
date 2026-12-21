@@ -13,9 +13,16 @@ Vietnamese**.
 The point is to separate **what vendors say** from **what independent users report** and **what the
 docs actually confirm**, so a team can make a decision it can defend.
 
+[![Example infographic: Playwright vs Cypress vs Selenium](examples/assets/playwright-vs-cypress-vs-selenium/infographic.png)](examples/Playwright%20vs%20Cypress%20vs%20Selenium.md)
+
+**Example:** [Playwright vs Cypress vs Selenium for web E2E testing](examples/Playwright%20vs%20Cypress%20vs%20Selenium.md), a real full run with
+32 sources, all loaded into NotebookLM, plus the infographic above. Its
+[`assets/`](examples/assets/playwright-vs-cypress-vs-selenium/) folder holds every source snapshot and
+the full cited Q&A.
+
 ## What you get
 
-A report like `Patrol vs Maestro vs Detox.md` with:
+A report like the example, with:
 
 - **Decision summary**: 3–5 recommendations, each with a confidence level (High / Medium / Low) based on
   how many independent sources agree

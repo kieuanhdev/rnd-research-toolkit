@@ -1,0 +1,177 @@
+[
+ {
+  "tool": "Playwright",
+  "fact": "Chromium / Chrome / Edge",
+  "value": "supported (bundled Chromium; branded Chrome/Edge via channels)",
+  "doc_url": "https://playwright.dev/docs/browsers",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Playwright",
+  "fact": "Firefox",
+  "value": "supported (Playwright's patched Firefox build; branded Firefox not supported)",
+  "doc_url": "https://playwright.dev/docs/browsers",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Playwright",
+  "fact": "WebKit / Safari",
+  "value": "WebKit build supported; branded Safari not supported",
+  "doc_url": "https://playwright.dev/docs/browsers",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Playwright",
+  "fact": "Languages",
+  "value": "JS/TS, Python, Java, .NET",
+  "doc_url": "https://playwright.dev/docs/languages",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Playwright",
+  "fact": "Parallel / sharding without a paid service",
+  "value": "yes: parallel workers + --shard, blob reports merged locally",
+  "doc_url": "https://playwright.dev/docs/test-sharding",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Playwright",
+  "fact": "Multi-tab / popups in one test",
+  "value": "yes (multiple pages per context, popup event)",
+  "doc_url": "https://playwright.dev/docs/pages",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Playwright",
+  "fact": "Component testing",
+  "value": "stable new model (old experimental-ct packages removed)",
+  "doc_url": "https://playwright.dev/docs/test-components",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Playwright",
+  "fact": "Licence",
+  "value": "Apache-2.0",
+  "doc_url": "https://github.com/microsoft/playwright",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Cypress",
+  "fact": "Chromium / Chrome / Edge",
+  "value": "supported (Chrome family, Edge; Electron deprecated)",
+  "doc_url": "https://docs.cypress.io/app/references/launching-browsers",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Cypress",
+  "fact": "Firefox",
+  "value": "supported",
+  "doc_url": "https://docs.cypress.io/app/references/launching-browsers",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Cypress",
+  "fact": "WebKit / Safari",
+  "value": "WebKit experimental; no branded Safari",
+  "doc_url": "https://docs.cypress.io/app/references/launching-browsers",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Cypress",
+  "fact": "Languages",
+  "value": "JavaScript only (TypeScript via official type declarations)",
+  "doc_url": "https://docs.cypress.io/app/references/trade-offs",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Cypress",
+  "fact": "Parallel / sharding without a paid service",
+  "value": "parallelization requires --record with Cypress Cloud; Starter free for 500 test results/month; Team from $67/month billed annually",
+  "doc_url": "https://docs.cypress.io/cloud/features/smart-orchestration/parallelization",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Cypress",
+  "fact": "Multi-tab / popups in one test",
+  "value": "limited: one browser; tabs via @cypress/puppeteer; one superdomain per test",
+  "doc_url": "https://docs.cypress.io/app/references/trade-offs",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Cypress",
+  "fact": "Component testing",
+  "value": "yes: React, Angular, Vue (Svelte alpha)",
+  "doc_url": "https://docs.cypress.io/app/component-testing/get-started",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Cypress",
+  "fact": "Licence",
+  "value": "MIT (app); Cypress Cloud paid SaaS",
+  "doc_url": "https://www.cypress.io/pricing",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Selenium",
+  "fact": "Chromium / Chrome / Edge",
+  "value": "supported",
+  "doc_url": "https://www.selenium.dev/documentation/webdriver/browsers/",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Selenium",
+  "fact": "Firefox",
+  "value": "supported",
+  "doc_url": "https://www.selenium.dev/documentation/webdriver/browsers/",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Selenium",
+  "fact": "WebKit / Safari",
+  "value": "branded Safari via safaridriver on macOS; iOS Safari via Appium",
+  "doc_url": "https://www.selenium.dev/documentation/webdriver/browsers/safari/",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Selenium",
+  "fact": "Languages",
+  "value": "Java, Python, C#, Ruby, JavaScript, Kotlin",
+  "doc_url": "https://www.selenium.dev/documentation/",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Selenium",
+  "fact": "Parallel / sharding without a paid service",
+  "value": "Selenium Grid (self-hosted) runs tests in parallel on multiple machines",
+  "doc_url": "https://www.selenium.dev/documentation/grid/",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Selenium",
+  "fact": "Multi-tab / popups in one test",
+  "value": "yes (window handles, new_window)",
+  "doc_url": "https://www.selenium.dev/documentation/webdriver/interactions/windows/",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Selenium",
+  "fact": "Component testing",
+  "value": "unconfirmed",
+  "doc_url": null,
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Selenium",
+  "fact": "Licence",
+  "value": "Apache-2.0",
+  "doc_url": "https://github.com/SeleniumHQ/selenium",
+  "checked_on": "2026-12-21"
+ },
+ {
+  "tool": "Selenium",
+  "fact": "WebDriver BiDi",
+  "value": "migration from Classic to BiDi in progress; low-level BiDi API internal; CDP support temporary",
+  "doc_url": "https://www.selenium.dev/documentation/webdriver/bidi/",
+  "checked_on": "2026-12-21"
+ }
+]

@@ -1,0 +1,322 @@
+[
+ {
+  "n": 1,
+  "kind": "web",
+  "label": "Official docs",
+  "title": "Playwright docs: Browsers",
+  "url": "https://playwright.dev/docs/browsers",
+  "publisher": "Microsoft / Playwright",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/web-1.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 2,
+  "kind": "web",
+  "label": "Official docs",
+  "title": "Cypress docs: Trade-offs",
+  "url": "https://docs.cypress.io/app/references/trade-offs",
+  "publisher": "Cypress.io",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/web-2.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 3,
+  "kind": "web",
+  "label": "Official docs",
+  "title": "Cypress docs: Launching browsers (WebKit experimental)",
+  "url": "https://docs.cypress.io/app/references/launching-browsers",
+  "publisher": "Cypress.io",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/web-3.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 4,
+  "kind": "web",
+  "label": "Official docs",
+  "title": "Selenium docs: WebDriver BiDi",
+  "url": "https://www.selenium.dev/documentation/webdriver/bidi/",
+  "publisher": "Selenium project",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/web-4.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 5,
+  "kind": "changelog",
+  "label": "Official docs",
+  "title": "Playwright releases (latest 10)",
+  "url": "https://github.com/microsoft/playwright/releases",
+  "publisher": "microsoft/playwright",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/changelog-5.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 6,
+  "kind": "changelog",
+  "label": "Official docs",
+  "title": "Selenium releases (latest 10)",
+  "url": "https://github.com/SeleniumHQ/selenium/releases",
+  "publisher": "SeleniumHQ/selenium",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/changelog-6.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 7,
+  "kind": "web",
+  "label": "Press / roundup",
+  "title": "Selenium vs. Cypress vs Playwright: Choosing your test automation framework",
+  "url": "https://stackoverflow.blog/2026/06/15/selenium-vs-cypress-vs-playwright-choosing-your-test-automation-framework/",
+  "publisher": "Stack Overflow Blog (CapeStart authors)",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/web-7.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 8,
+  "kind": "web",
+  "label": "Vendor",
+  "title": "Selenium Vs … blog posts",
+  "url": "https://www.selenium.dev/blog/2024/selenium-vs-blog-posts/",
+  "publisher": "Selenium project (David Burns)",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/web-8.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 9,
+  "kind": "web",
+  "label": "Vendor",
+  "title": "Why we switched from Cypress to Playwright",
+  "url": "https://bigbinary.com/blog/why-we-switched-from-cypress-to-playwright",
+  "publisher": "BigBinary",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/web-9.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 10,
+  "kind": "web",
+  "label": "Community",
+  "title": "On Migrating from Cypress to Playwright",
+  "url": "https://mtlynch.io/notes/cypress-vs-playwright/",
+  "publisher": "Michael Lynch (personal blog)",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/web-10.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 11,
+  "kind": "gh-issue",
+  "label": "Community",
+  "title": "[Feature]: Ubuntu 26.04 LTS support",
+  "url": "https://github.com/microsoft/playwright/issues/40117",
+  "publisher": "microsoft/playwright #40117",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/gh-issue-11.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 12,
+  "kind": "gh-issue",
+  "label": "Community",
+  "title": "[Bug]: Playwright randomly not exitting",
+  "url": "https://github.com/microsoft/playwright/issues/39753",
+  "publisher": "microsoft/playwright #39753",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/gh-issue-12.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 13,
+  "kind": "gh-issue",
+  "label": "Community",
+  "title": "[webkit] Sub-resource requests timeout through Cypress proxy (Cypress 15.15.0)",
+  "url": "https://github.com/cypress-io/cypress/issues/33926",
+  "publisher": "cypress-io/cypress #33926",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/gh-issue-13.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 14,
+  "kind": "gh-issue",
+  "label": "Community",
+  "title": "Remove Electron as a supported and default browser",
+  "url": "https://github.com/cypress-io/cypress/issues/33524",
+  "publisher": "cypress-io/cypress #33524",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/gh-issue-14.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 15,
+  "kind": "gh-issue",
+  "label": "Community",
+  "title": "Selenium tests are failing on Firefox 147",
+  "url": "https://github.com/SeleniumHQ/selenium/issues/16915",
+  "publisher": "SeleniumHQ/selenium #16915",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/gh-issue-15.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 16,
+  "kind": "gh-issue",
+  "label": "Community",
+  "title": "Selenium Grid 4.49.0 - idle sessions are not removed after session timeout",
+  "url": "https://github.com/SeleniumHQ/selenium/issues/18062",
+  "publisher": "SeleniumHQ/selenium #18062",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/gh-issue-16.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 17,
+  "kind": "hn",
+  "label": "Community",
+  "title": "Ask HN: How do you manage flaky E2E tests at scale?",
+  "url": "https://news.ycombinator.com/item?id=46967724",
+  "publisher": "Hacker News",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/hn-17.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 18,
+  "kind": "hn",
+  "label": "Community",
+  "title": "Show HN: Vibium – Browser automation for AI and humans, by Selenium's creator",
+  "url": "https://news.ycombinator.com/item?id=46377597",
+  "publisher": "Hacker News",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/hn-18.md",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 19,
+  "kind": "reddit",
+  "label": "Community",
+  "title": "Exploring Migration from Cypress to Playwright - Anyone Made the Switch?",
+  "url": "https://www.reddit.com/r/QualityAssurance/comments/1kli5x6/exploring_migration_from_cypress_to_playwright/",
+  "publisher": "r/QualityAssurance",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/reddit-19.md",
+  "nlm_status": "partial"
+ },
+ {
+  "n": 20,
+  "kind": "reddit",
+  "label": "Community",
+  "title": "Why I'm sticking with Cypress for Rails devs",
+  "url": "https://www.reddit.com/r/rails/comments/1kaq0ap/why_im_sticking_with_cypress_for_rails_devs/",
+  "publisher": "r/rails",
+  "nlm_input": "assets/playwright-vs-cypress-vs-selenium/sources/reddit-20.md",
+  "nlm_status": "partial"
+ },
+ {
+  "n": 21,
+  "kind": "youtube",
+  "label": "Community",
+  "title": "Selenium vs Playwright: Which Is Better for Automation Testing in 2026?",
+  "url": "https://www.youtube.com/watch?v=M_hxCS7D6l4",
+  "publisher": "Mukesh otwani",
+  "nlm_input": "https://www.youtube.com/watch?v=M_hxCS7D6l4",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 22,
+  "kind": "youtube",
+  "label": "Community",
+  "title": "Why does Playwright feel faster than Selenium? A byte-level comparison.",
+  "url": "https://www.youtube.com/watch?v=5s8_f0QWq34",
+  "publisher": "Naveen AutomationLabs",
+  "nlm_input": "https://www.youtube.com/watch?v=5s8_f0QWq34",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 23,
+  "kind": "youtube",
+  "label": "Community",
+  "title": "Is Selenium Dead in 2027? The Truth in 5 Facts (Selenium vs Playwright)",
+  "url": "https://www.youtube.com/watch?v=ADsQMpzqCTs",
+  "publisher": "The Testing Academy",
+  "nlm_input": "https://www.youtube.com/watch?v=ADsQMpzqCTs",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 24,
+  "kind": "youtube",
+  "label": "Community",
+  "title": "Selenium vs Cypress vs Playwright — Full Feature Comparison (Which Wins in 2026?)",
+  "url": "https://www.youtube.com/watch?v=98mCHYPlyko",
+  "publisher": "automatewithamit",
+  "nlm_input": "https://www.youtube.com/watch?v=98mCHYPlyko",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 25,
+  "kind": "youtube",
+  "label": "Community",
+  "title": "Selenium vs Cypress vs Playwright 🔥 Complete Architecture Comparison",
+  "url": "https://www.youtube.com/watch?v=4Nvbmf9rvIw",
+  "publisher": "Techie Praveen",
+  "nlm_input": "https://www.youtube.com/watch?v=4Nvbmf9rvIw",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 26,
+  "kind": "youtube",
+  "label": "Community",
+  "title": "Playwright vs Cypress 2026 | Which Automation Testing Tool Should You Learn?",
+  "url": "https://www.youtube.com/watch?v=q2SGKMu63lI",
+  "publisher": "Test Automation 101",
+  "nlm_input": "https://www.youtube.com/watch?v=q2SGKMu63lI",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 27,
+  "kind": "youtube",
+  "label": "Vendor",
+  "title": "Best End-to-End (E2E) Testing Tools 2026: Playwright vs Cypress vs Selenium vs Appium",
+  "url": "https://www.youtube.com/watch?v=dvlnwroyhWo",
+  "publisher": "TestMu AI (Formerly LambdaTest)",
+  "nlm_input": "https://www.youtube.com/watch?v=dvlnwroyhWo",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 28,
+  "kind": "youtube",
+  "label": "Community",
+  "title": "Playwright vs Selenium: YES there is a Clear WINNER!  #softwaretesting #qaengineer #testautomation",
+  "url": "https://www.youtube.com/watch?v=KhsujUKfcn8",
+  "publisher": "QA Revolution",
+  "nlm_input": "https://www.youtube.com/watch?v=KhsujUKfcn8",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 29,
+  "kind": "youtube",
+  "label": "Community",
+  "title": "Selenium vs Playwright vs Cypress vs Appium | Complete Comparison 2026",
+  "url": "https://www.youtube.com/watch?v=Ot8_UJFoXJ4",
+  "publisher": "Viplove QA - SDET",
+  "nlm_input": "https://www.youtube.com/watch?v=Ot8_UJFoXJ4",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 30,
+  "kind": "youtube",
+  "label": "Community",
+  "title": "Playwright vs Cypress vs Selenium — 3 Candidates, One Champion in 2026!",
+  "url": "https://www.youtube.com/watch?v=7kHKzcKTgxc",
+  "publisher": "QA Routine",
+  "nlm_input": "https://www.youtube.com/watch?v=7kHKzcKTgxc",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 31,
+  "kind": "arxiv",
+  "label": "Research",
+  "title": "An Empirical Analysis of UI-based Flaky Tests",
+  "url": "https://arxiv.org/abs/2103.02669",
+  "publisher": "Romano et al. (arXiv 2103.02669)",
+  "nlm_input": "https://arxiv.org/pdf/2103.02669",
+  "nlm_status": "ready"
+ },
+ {
+  "n": 32,
+  "kind": "arxiv",
+  "label": "Research",
+  "title": "WEFix: Intelligent Automatic Generation of Explicit Waits for Efficient Web End-to-End Flaky Tests",
+  "url": "https://arxiv.org/abs/2402.09745",
+  "publisher": "Liu et al. (arXiv 2402.09745)",
+  "nlm_input": "https://arxiv.org/pdf/2402.09745",
+  "nlm_status": "ready"
+ }
+]
