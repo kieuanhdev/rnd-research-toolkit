@@ -78,6 +78,28 @@ STRINGS = {
     "metrics_header": {"vi": "| Công cụ | Sao GitHub | Push gần nhất | Issue + PR mở | Lượt tải 30 ngày | Ngày lấy |",
                        "en": "| Tool | GitHub stars | Last push | Open issues + PRs | Downloads (30 days) | Fetched |"},
     "days_90": {"vi": "90 ngày", "en": "90 days"},
+    # doctor.py
+    "nothing_to_install": {"vi": "Không có gì để cài tự động.", "en": "Nothing to install automatically."},
+    "will_run": {"vi": "Sẽ chạy các lệnh sau:", "en": "Will run these commands:"},
+    "continue_prompt": {"vi": "Tiếp tục? [y/N] ", "en": "Continue? [y/N] "},
+    "cancelled": {"vi": "Đã huỷ. Chạy lại với --yes nếu bạn đồng ý cài.",
+                  "en": "Cancelled. Run again with --yes if you agree to install."},
+    "command_failed": {"vi": "Lệnh trên lỗi, bỏ qua và chạy tiếp.", "en": "The command above failed, skipping it."},
+    "login_yourself": {"vi": "Đăng nhập (cần bạn tự làm): `notebooklm login`, và tuỳ chọn `gh auth login`.",
+                       "en": "Log in yourself: `notebooklm login`, and optionally `gh auth login`."},
+    "python_fix": {"vi": "Cài Python 3.9 trở lên", "en": "Install Python 3.9 or later"},
+    "nlm_logged_in": {"vi": "NotebookLM đã đăng nhập", "en": "NotebookLM logged in"},
+    "playwright": {"vi": "Playwright (xuất ảnh infographic)", "en": "Playwright (infographic image export)"},
+    "chrome": {"vi": "Chrome/Chromium (xuất ảnh infographic)", "en": "Chrome/Chromium (infographic image export)"},
+    "chrome_fix": {"vi": "Cài Chrome, hoặc đặt CHROME_PATH, hoặc: playwright install chromium",
+                   "en": "Install Chrome, or set CHROME_PATH, or: playwright install chromium"},
+    "gh_logged_in": {"vi": "gh đã đăng nhập (tăng giới hạn số liệu GitHub)",
+                     "en": "gh logged in (higher GitHub API limits)"},
+    "missing": {"vi": "THIẾU", "en": "MISSING"},
+    "optional": {"vi": "tuỳ chọn", "en": "optional"},
+    "ready": {"vi": "Sẵn sàng.", "en": "Ready."},
+    "not_ready": {"vi": "Còn thiếu mục bắt buộc, hãy sửa rồi chạy lại.",
+                  "en": "Required items are missing. Fix them and run again."},
 }
 
 
