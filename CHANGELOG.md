@@ -2,7 +2,7 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.4.0] - unreleased
+## [0.4.0] - 2026-12-21
 
 ### Added
 - English reports: set `"language": "en"` in `research.config.json`, or write the request in English.
@@ -43,4 +43,4 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 ## [0.2.0] - 2026-10-30
 - Initial release.
 
-[0.4.0]: https://github.com/kieuanhdev/rnd-research-toolkit/compare/c0e50b4...HEAD
+[0.4.0]: https://github.com/kieuanhdev/rnd-research-toolkit/compare/c0e50b4...v0.4.0
